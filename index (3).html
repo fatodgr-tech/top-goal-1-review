@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOP GOAL 1 INTERACTIVE REVIEW | Welcome + Units 1-4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --secondary: #facc15;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --radius: 22px;
+    --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background-color: #f4f7fb;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(244, 114, 182, 0.12) 0%, transparent 32%),
+      radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 34%),
+      radial-gradient(circle at 50% 88%, rgba(250, 204, 21, 0.12) 0%, transparent 38%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .en {
+    font-family: 'Fredoka', 'Segoe UI', Arial, sans-serif;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* Modern Clean Official Header */
+  .official-header {
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 24px;
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid #e2e8f0;
+    border-top: 6px solid #0ea5e9;
+    position: relative;
+    overflow: hidden;
+  }
+  .official-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ec4899, #facc15, #22c55e, #0ea5e9, #9333ea);
+  }
+  .official-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .official-right {
+    font-size: 12.5px;
+    line-height: 1.75;
+    font-weight: 800;
+    color: #334155;
+  }
+  .official-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .moe-emblem-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    background: #fff;
+    border-radius: 14px;
+  }
+  .official-center h1 {
+    margin: 2px 0 0;
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0284c7, #2563eb, #9333ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+  }
+  .official-center .sub {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #64748b;
+  }
+  .official-left {
+    font-size: 12.5px;
+    line-height: 1.75;
+    font-weight: 800;
+    color: #334155;
+    text-align: left;
+  }
+
+  /* Top Sticky Controls */
+  .top-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 999px;
+    padding: 8px 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    border: 2px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .student-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fdf2f8;
+    border: 1.5px solid #fbcfe8;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    color: #be185d;
+    font-size: 13.5px;
+  }
+  .stars-mini { display: flex; gap: 3px; font-size: 19px; }
+  .star-off { opacity: 0.22; filter: grayscale(1); }
+  .star-on { animation: pop 0.4s ease; }
+  @keyframes pop { 0% {transform: scale(0.5);} 70% {transform: scale(1.3);} 100% {transform: scale(1);} }
+  .speed-toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #fefce8;
+    border: 1.5px solid #fde047;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #854d0e;
+  }
+  .speed-toggle button {
+    border: none;
+    background: transparent;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 12px;
+    color: #854d0e;
+  }
+  .speed-toggle button.active { background: #eab308; color: #fff; }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+    justify-content: center;
+  }
+  .nav-btn {
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #475569;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .nav-btn:hover { transform: translateY(-2px); border-color: #93c5fd; color: #1d4ed8; }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #db2777, #ec4899);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
+  }
+
+  /* Base Cards & Buttons */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid #e2e8f0;
+  }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 11px 20px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 14.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.22); }
+  .btn-success { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: 0 4px 12px rgba(22,163,74,0.22); }
+  .btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 4px 12px rgba(245,158,11,0.22); }
+  .btn-outline { background: #fff; color: #334155; border: 2px solid #cbd5e1; }
+  .btn-outline:hover { border-color: #94a3b8; background: #f8fafc; }
+  .btn-sm { padding: 7px 14px; font-size: 13px; border-radius: 12px; }
+  .speak-btn {
+    background: #e0f2fe;
+    color: #0284c7;
+    border: 2px solid #bae6fd;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: 0.15s;
+  }
+  .speak-btn:hover { background: #0284c7; color: #fff; transform: scale(1.08); }
+  .speak-ar-btn {
+    background: #fef9c3;
+    color: #a16207;
+    border: 1.5px solid #fde047;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Redesigned Welcome Hero (Modern Edu-App Style) */
+  .welcome-hero {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 28px;
+    padding: 0;
+    box-shadow: var(--shadow-lg);
+  }
+  .welcome-banner {
+    background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 50%, #fefce8 100%);
+    padding: 32px 24px 26px;
+    text-align: center;
+    border-bottom: 2px dashed #e2e8f0;
+    position: relative;
+  }
+  .welcome-badge-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 2px solid #fbcfe8;
+    color: #be185d;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.1);
+    margin-bottom: 14px;
+  }
+  .welcome-title-en {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 4px 0;
+    background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .welcome-body {
+    padding: 26px 24px 30px;
+    text-align: center;
+  }
+  .name-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-family: inherit;
+    font-weight: 800;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 18px;
+    text-align: center;
+    outline: none;
+    margin: 12px 0;
+    background: #f8fafc;
+    transition: 0.2s;
+  }
+  .name-input:focus {
+    border-color: #ec4899;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.14);
+  }
+  .start-btn-joy {
+    background: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+    color: #fff;
+    font-size: 19px;
+    padding: 15px 40px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(236, 72, 153, 0.3);
+  }
+  .start-btn-joy:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 28px rgba(236, 72, 153, 0.38);
+  }
+  .feature-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .feature-chip {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Redesigned Dashboard & Units Grid (Game Worlds / Learning Map) */
+  .dash-hero {
+    background: linear-gradient(135deg, #be185d 0%, #ec4899 55%, #f472b6 100%);
+    color: #fff;
+    border-radius: 26px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 14px 32px rgba(236, 72, 153, 0.24);
+    border: none;
+  }
+  .dash-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0 14px;
+  }
+  .dash-stat-box {
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    padding: 12px;
+    text-align: center;
+  }
+  .dash-stat-val { font-size: 24px; font-weight: 900; color: #fef08a; }
+  .dash-stat-lbl { font-size: 12.5px; font-weight: 700; color: #fce7f3; }
+  .progress-wrap {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    height: 16px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #fde047, #4ade80);
+    transition: width 0.5s ease;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #064e3b;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  .units-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .unit-card-modern {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .unit-card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+  .unit-card-top {
+    padding: 18px 18px 14px;
+    color: #fff;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .unit-icon-bubble {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.3);
+  }
+  .unit-star-badge {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  }
+  .unit-card-body {
+    padding: 16px 18px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .unit-status-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    margin: 8px 0 14px;
+  }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .vocab-card {
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 14px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: 0.2s;
+  }
+  .vocab-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+  .vocab-emoji { font-size: 34px; line-height: 1.1; }
+  .vocab-en { font-size: 17px; font-weight: 700; color: #0f172a; }
+  .vocab-ar { font-size: 14px; font-weight: 700; color: #475569; }
+
+  /* Grammar Tables */
+  table.g-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+  table.g-table th {
+    background: #1e293b;
+    color: #fff;
+    padding: 11px;
+    text-align: center;
+  }
+  table.g-table td {
+    border: 1px solid #e2e8f0;
+    padding: 10px;
+    text-align: center;
+    background: #fff;
+    font-weight: 700;
+  }
+  .example-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin: 8px 0;
+  }
+
+  /* Interactive Exercises & Quiz */
+  .q-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .opt-btn {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt-btn:hover { border-color: #2563eb; background: #eff6ff; }
+  .opt-btn.selected { border-color: #2563eb; background: #dbeafe; color: #1d4ed8; }
+  .opt-btn.correct { border-color: #16a34a; background: #dcfce7; color: #166534; }
+  .opt-btn.wrong { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .feedback.ok { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+  .feedback.err { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; }
+
+  /* Word Order Chips */
+  .word-bank, .word-answer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px;
+    border-radius: 14px;
+    direction: ltr;
+  }
+  .word-bank { background: #f1f5f9; border: 2px dashed #94a3b8; margin-top: 8px; }
+  .word-answer { background: #fff; border: 2px solid #2563eb; margin-top: 8px; }
+  .chip {
+    background: #2563eb;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip.used { opacity: 0.35; pointer-events: none; }
+
+  /* Games */
+  .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .match-item {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: 0.15s;
+  }
+  .match-item.sel { border-color: #2563eb; background: #dbeafe; }
+  .match-item.done { border-color: #16a34a; background: #dcfce7; color: #166534; pointer-events: none; }
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .mem-card {
+    height: 76px;
+    border-radius: 16px;
+    border: 2px solid #93c5fd;
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px;
+  }
+  .mem-card.open, .mem-card.matched { background: #fff; color: #0f172a; border-color: #16a34a; }
+  .mem-card.matched { background: #dcfce7; color: #166534; }
+
+  /* Unit Step Pills */
+  .step-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    justify-content: center;
+    background: #fff;
+    padding: 10px;
+    border-radius: 18px;
+    border: 2px solid #e2e8f0;
+  }
+  .step-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    color: #475569;
+    transition: 0.15s;
+  }
+  .step-pill.active { color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.14); }
+
+  /* Flashcards */
+  .fc-wrap { perspective: 1000px; max-width: 360px; margin: 16px auto; height: 220px; cursor: pointer; }
+  .fc-inner { position: relative; width: 100%; height: 100%; transition: transform 0.55s; transform-style: preserve-3d; }
+  .fc-wrap.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 22px;
+    border: 3px solid #93c5fd; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 18px;
+    box-shadow: var(--shadow-md); text-align: center;
+  }
+  .fc-front { background: linear-gradient(135deg, #ffffff, #eff6ff); }
+  .fc-back { background: linear-gradient(135deg, #fef9c3, #dcfce7); transform: rotateY(180deg); border-color: #86efac; }
+  .spell-word { font-size: 30px; font-weight: 800; letter-spacing: 3px; color: #1d4ed8; margin: 10px 0; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .summary-box { border-radius: 16px; padding: 14px; border: 2px solid #cbd5e1; font-size: 13.5px; line-height: 1.75; }
+
+  /* Certificate */
+  .cert-frame {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 50%, #fef3c7 100%);
+    border: 10px double #d97706;
+    border-radius: 24px;
+    padding: 28px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(217, 119, 6, 0.22);
+  }
+  .cert-inner { border: 3px solid #f59e0b; border-radius: 14px; padding: 24px 20px; }
+  .cert-student-name {
+    font-size: 32px; font-weight: 900; color: #1d4ed8; margin: 12px 0;
+    padding: 8px 20px; display: inline-block; border-bottom: 3px dashed #d97706;
+  }
+
+  /* Watermark & Documentation */
+  .watermark-box { position: relative; overflow: hidden; }
+  .watermark-box::before {
+    content: "المعلمة: فاطمة أحمد علي دغريري • مدرسة المعالي للطفولة المبكرة بالدغارير";
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg);
+    font-size: 22px; font-weight: 900; color: rgba(6, 95, 70, 0.06);
+    white-space: nowrap; pointer-events: none; z-index: 0; user-select: none;
+  }
+  .watermark-box > * { position: relative; z-index: 1; }
+  .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .doc-field { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; font-size: 13.5px; line-height: 1.7; }
+  .sig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; padding-top: 14px; border-top: 2px dashed #cbd5e1; text-align: center; font-weight: 800; font-size: 13.5px; }
+  .qr-box { display: inline-flex; flex-direction: column; align-items: center; background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px; text-align: center; }
+  .qr-box img { width: 112px; height: 112px; display: block; border-radius: 8px; }
+  .survey-stars { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+  .survey-star-btn { border: none; background: transparent; font-size: 28px; cursor: pointer; transition: transform 0.15s; padding: 2px; }
+  .survey-star-btn:hover { transform: scale(1.2); }
+  .cert-qr { position: absolute; bottom: 14px; left: 14px; background: rgba(255,255,255,0.92); border: 2px solid #f59e0b; border-radius: 10px; padding: 4px; text-align: center; font-size: 9.5px; font-weight: 800; color: #92400e; }
+  .cert-qr img { width: 64px; height: 64px; display: block; margin: 0 auto 2px; }
+
+  /* Footer */
+  .page-footer {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 28px;
+    padding: 14px;
+    border-top: 2px dashed #cbd5e1;
+  }
+
+  /* Confetti */
+  #confetti-box { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+  .confetti-piece { position: absolute; width: 10px; height: 16px; top: -20px; animation: fall 2.6s linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
+
+  /* Print Rules */
+  @media print {
+    body { background: #fff !important; padding: 0; }
+    .top-bar, .nav-tabs, .step-bar, .no-print { display: none !important; }
+    .container { max-width: 100%; padding: 0; }
+    body.printing-cert .official-header,
+    body.printing-cert .page-footer,
+    body.printing-cert #app > *:not(#cert-section) { display: none !important; }
+    body.printing-cert #cert-section { display: block !important; }
+    @page { size: A4 portrait; margin: 10mm; }
+    @page certPage { size: A4 landscape; margin: 8mm; }
+    body.printing-cert { page: certPage; }
+  }
+  @media (max-width: 680px) {
+    .official-grid { grid-template-columns: 1fr; text-align: center; }
+    .official-left { text-align: center; }
+    .dash-stats { grid-template-columns: 1fr; }
+    .sig-grid { grid-template-columns: 1fr; }
+    .mem-grid { grid-template-columns: repeat(2, 1fr); }
+    .match-cols { grid-template-columns: 1fr; }
+    .cert-qr { position: static; display: inline-block; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+<div id="confetti-box"></div>
+<div class="container">
+  <!-- Official Header -->
+  <header class="official-header">
+    <div class="official-grid">
+      <div class="official-right">
+        المملكة العربية السعودية<br>
+        وزارة التعليم<br>
+        الإدارة العامة للتعليم بمنطقة جازان<br>
+        مدرسة المعالي للطفولة المبكرة بالدغارير
+      </div>
+      <div class="official-center" style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div class="moe-emblem-wrap" title="شعار وزارة التعليم">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAADXCAMAAADLC98NAAAApVBMVEX///8CnpAEsKEFwrGuq6sAmIiqp6dcwLcAm4wFppjL6ee1s7P4+Pj0/fz8/PwAlYXo5+fFw8MmpZiR0szf3t6/vb2s3Nie1c/V1NRDr6S94t+QzMXv7u7W7OrNzMzr+PdduK6Fxb1qxLwysaez6uR5xbxCurEvuq3i+vnP8u6FzcZPxbrA7uqn4Npt1suQ2dJ/1Mw3y71Z08ea5uCC4NhtubCgnJw+uM0oAAALBklEQVR42u2d62KqvBKGwRINUkBtpS1LxFqrLq3a0+79X9omHCQhAQmg0m/N+6PVGEjyMJmZpBUUBQQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgUHW5jlvn8I2uLs3fzkDHqqqvKx5s2mqkh1+NIB4EqnYxsZpo86uG7bjUeF+Og8D1GKg4Nab+vN1EfDXsd/K2lw5CfZE/20ylFXsYu/LpLqTXpMN69J4ZhPy0tnkIFmr7/Nik5tuP7EKtZQqIOd7LzK9+a4Zt2/bxkphUj23iGFxVYM8SUjkIDvV+lITgED2aXSmOjtjhMVO4l+ly0M0GLGFEFzgRelQZchPaZbrD9PCpAUvgfILFFDyHTiJt1b0CA8r67TUHQed8Qke6hQc1Y/0CCL2s17isZlmnN8r2mZnUqEIX6fnwpginA20tf67oERI/+Ez3MHSXS4Efq0ihF2Vi2enl05xe0/VK5+5sfhLbyH6Jz27SEJAflKyzVGhTQBVJI/p0NFbscRB6LDr/LKkQZhwQYwlWmM+mPfIz0xpV9jxL29b7AtuIbN+ys05CUZ7OGC4eklQI+5xPWMZZffJ+djzKs4Nu206D3SAY0ChZSjhc+PnDRKiGlTY2y5pCukZ0nrCqO+d1Rq7jpJbOhUiqAJ/BIaQnN9nrrl4zg/UxO+NMXCMzkYCQXPgnfDbicntPCKGXxDjMs1oCNx2IMTzpsxYsZPw1FRBFPsHbPFQNmf4sIMwnR9hV2izv6MDvkqJ5UIQq7kAgZmKZtdKeS+bziM2ikwkyr3KyON6OTGa/AD1d2NQX0obs60FSl0YsF6uVsyePSc2iorm+kT7Tbrvav1VF0An1txbG5xrTuI+rHNvrbH3BMDqVur/udLjD/fC9jGm/1oDgx1NJ92UvXCe1HfM4DLOyHRA9pEsjaaoOrrHU3mQD4kmtkh4euW2Pw1jJd2CeQuhwXHwJF1Eni0aSGUfa6S1ju5HWNQyh0znEXqkjmCGKu1855gkXj6sGNf/PXZEJRT1yRZ2OSxZU0bwWhNiQDh3B/OqF73dFy43l/FzbTnFvHMFlt3iD7jUBYS6wrJW87zULDKdnY7t8YnXIXBOTh7Cjija1IMT25vDTYSftdUJPif2iWIKl+7jN+sVjD82OcA5Xd4yptS05b1zaV+ICh58sQkuey+cc/4Gf/+8cqWqmsOGKTL5SyZTMZPaGclYermwX+YticpX0Sl5H581o28m445UwFVmbp1Jh8d/xku2JPD/az1zQHm+GC/6KHOgIV5HCIRuT3s1MtzJdeyNvzeJNAd0sWDHhIgZ0U5bI0L1F38pYn7vzrOoh6LD9Kmku1HKlOEnVMxv0AlOYn7B+N+O4tsq15WSSMe9UuHCCReZd/qLpoX/aBdDY3Hb8gfzvF33Vd506q7ZyflBpuw7nh7BqPYR1jah8Qu811sQXVk8qb1irGO3kTu0pv0B7CQbhYhm/5m6MZTa21qsrhIK1YAkuHXHdAhOOdt+w+Jz+qiHn4n99V94k/LgJlEkUPknZp7w/WxVlRzmLhXk2LSij76B/H2zRTagaDDJHf0ZFe1lDoPboRMtGISFzVWEbQNDnZBxV/OnNUYKyD+ltv2XBujFnTVkhIiYDvvH5ogq28C2AsEjL3uT8ZO71fEAqmhXHmZ3E5D/271NwMb9rGEI64H1axkwI862AidmpGtisU45x/X1gHd5ecOVubqqbAnXsIeMRsr7xixQscs+0lbycCrNKXOXvsHxyjvuMEBbFlvCVqcUvLtKt0Cb1wU/ML4HTyrHeUloIAJoiqIvqfqeeknbXIsfoNeIYlcIBfwnabWZJako7QdoUTIEPTOr9rUNakCeI2igfh2867/kTp3ReLIQQT4gvwUAq5ow7wbHmYv/N/r3+W9IS7sLYL0yUF1KrxDz4gsPXf2tsr1kyV6TkBSwI/nupaPpxyiFfUm+8fzqdRW8LksuyiZhobXM9BVPE50L4onDTZZM/HfIyg32VIHdNKgVZ6nvBonJbsGrcS5hbG+QXOol5wR/ttrn/ReDLLtyurbXsIqu05/n4dZZgNXlOKzzl+y/yCd/VUvXiXPIaqXm9Hn99N78x7iug/7JMQPD9y6L/+TYFPv5tBv519mPaJQssIVkJ7v5xCOa+LTsCIBAIBAKBQCAQCAQCgUAgEAgEAoFAINAvEEKyj1RQESL/w+giNJL4zxwHI9tqKQMn70tuufKie2iQ74bJQBgld6ltoZ6kIfyJIDhyEPrqL4awxnim9BH1FeEiCCp+UhSMUSGEN5z/heN2QggfIMLcma4AArkT3fPD8cb1ORBw7heO2wqB9JgMADslIbw+C2+WTkEg3zP9XRA8235S+rY9LzMdzPBWrTY6MR2o512AYwQI55ZJSfx5PgTTzDvaPAlBfGz0ioFw/DC/tXryVFT86JA5pu8lzELwcc6DR3wdJ/fCz4Pgsg8diW9W6iLV9lkI5BFmERi2tea+nttXTzw/xWJvqMxAsEbswbNjtVn6QIA8CJmGIwhknFkI5FNTcERzEOzmIND36SwBYSSCMFevACF8hMxdpE01CJv4cOZ2WyUhvEZHPhwhzHgI4ZQ7Qojbem0SQp8aeNiaPATheUtC8NIUqxwERK3KAAJAaBiCBxDi24qeAcJTuRDZDghhdPD6ocI79fc5EQje8d0LU2ckPCIQgfC/6OVr9OwWIQQnquKVhoDj87uNW8LZRbYDyiVLJ0PkOfIE7yIQVCWGYOYnSyOLg4CUy0BwL2IIXgQBM/coe2VXAq6ShRBX9487S5nTNvaEmM3VHgqp5EYVxK6gQwjcNMYNPiRq1LLnzczSh+UWQvAafE6dJfmwiYtAyOylEWeii0Kw1WCb/GwwEVZNH6ErmMjRCbLGmr3h4aHO8wFFC2n+PnokF+ih/HtRn0873hDusGC8TT4l3hG7RXI37hm+AgRfcLNzHD85M7vi0Rtqc5lnVC/2UjF1u3dhBiRo6uxM95Cgi8sGQ9pLgzybStwyTvpOdJN8vWXOHAQCgUAgEAgEAv13da9pXfLb0jTt9iItDrXuD9FtqyBok7BrEhDGmiazmzXpBhpTENhPte596XaNs0HQAkPoRhCsn59HtoL28yPqjCXXxoCxBKsmBOPnx2ocwkSZanKWYCjXhHAWS9AsLYYQWMRUUW67WiRCPfoZlZDuTuLPgpfDbvR7TOoMw4qRpml1K64+FkAYp9Uew1kZNamFxd2fSWSK5LWVtjsJ+2SlfRrElYKXw8oQgvaDn9MIghZCCIfWpSCEvQuKH+krYiVXhoMwZKoP8izBIO5hwkAwwsa6pGPdSYJU697G7Yzj40II0dGkq0rcyXFlCBHGDIRHEQTDeKR9wgkIkwQCNx1uiU5BMAwCwQpqDlMIRi6ESU0IxKyMEhCyjrEqBM0gsoohJLaijcfGJSAQr3h7QQjUEE9BGJOX00tAUKbTe6UYgnI/DUT5hFoQLBkI1oUgRN6nEALRLUC4OASrbRC4EHl2CFGIbBWE4PVgcJ+MytCMweA2hWCQT8cUhHFcfSqODgMiKz7uPoFwPxhoaWOPMYTg5TFEhu1SEKJG6kN4NIzjCwLBMKZhQhCc2Qg/in7ePo5JWEvy22HweqBYQyNq9XYavKcDiDUNo+BjdMnvSeU0mzSMJETG1e5JtaiBIckNJuT0xpgUW2GpEadNYTsETXh0+C6oFuIhxYZREUKTS2TtX9+XmE4NgDAeDof3CggEAoFAIBAIBAKBQCAQCAQCgUAgEAj07+j/GKHdnYrweEQAAAAASUVORK5CYII=" alt="شعار وزارة التعليم" style="height:64px;width:auto;display:block;object-fit:contain;">
+      </div>
+        <h1 class="en">TOP GOAL 1</h1>
+        <div class="sub en">INTERACTIVE REVIEW • Welcome + Units 1–4</div>
+        <div class="sub">مراجعة شاملة وممتعة لطالبات الصف الرابع الابتدائي</div>
+      </div>
+      <div class="official-left">
+        إعداد المعلمة:<br>فاطمة أحمد علي دغريري<br>
+        مديرة المدرسة:<br>فاطمة مدخلي
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Student & Audio Controls -->
+  <div class="top-bar no-print" id="top-bar" style="display:none;">
+    <div class="student-pill">
+      <span>🎓</span>
+      <span id="hdr-name">الطالب</span>
+      <button class="btn-sm btn-outline" style="padding:2px 8px;font-size:12px;" onclick="editStudentName()" title="تعديل الاسم">✏️ تعديل</button>
+    </div>
+    <div class="stars-mini" id="hdr-stars" title="نجوم الإنجاز"></div>
+    <div class="speed-toggle">
+      <span>🔊 سرعة النطق:</span>
+      <button id="spd-normal" class="active" onclick="setSpeed(0.95)">عادي</button>
+      <button id="spd-slow" onclick="setSpeed(0.6)">بطيء</button>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs no-print" id="nav-tabs" style="display:none;"></nav>
+
+  <!-- Main Dynamic App -->
+  <main id="app"></main>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    إعداد المعلمة: فاطمة أحمد علي دغريري — مدرسة المعالي للطفولة المبكرة بالدغارير | مديرة المدرسة: فاطمة مدخلي
+  </footer>
+</div>
+
+<script>
+const REVIEW_DATA = {"units": [{"id": "welcome", "starNum": 1, "badge": "Welcome!", "titleEn": "Welcome!", "titleAr": "الوحدة التمهيدية: أهلاً بكم!", "theme": {"primary": "#ec4899", "secondary": "#facc15", "bg": "#fdf2f8", "border": "#f9a8d4", "dark": "#be185d"}, "icon": "🌟", "objectives": ["التعرف على الصفات الأساسية والجديدة ونطقها نطقًا صحيحًا.", "قراءة واستخدام الأعداد الترتيبية من 1st إلى 20th.", "مراجعة الفعل (Verb to be) في الزمن الماضي (was / were).", "استخدام ظروف التكرار وصيغ المقارنة والتفضيل (Comparatives & Superlatives)."], "vocabGroups": [{"title": "المفردات الأساسية (Core Vocabulary)", "items": [{"en": "beautiful", "ar": "جميل", "emoji": "🌸"}, {"en": "dirty", "ar": "متسخ", "emoji": "🥾"}, {"en": "fantastic", "ar": "رائع", "emoji": "🤩"}, {"en": "favorite", "ar": "مفضّل", "emoji": "❤️"}, {"en": "great", "ar": "عظيم / ممتاز", "emoji": "👍"}]}, {"title": "المفردات الجديدة (New Vocabulary)", "items": [{"en": "afraid", "ar": "خائف", "emoji": "😨"}, {"en": "brilliant", "ar": "ذكي / بارع", "emoji": "💡"}, {"en": "dangerous", "ar": "خطير", "emoji": "⚠️"}, {"en": "different", "ar": "مختلف", "emoji": "🔀"}, {"en": "exciting", "ar": "مشوّق / مثير", "emoji": "🎢"}, {"en": "naughty", "ar": "شقي / مشاغب", "emoji": "😜"}, {"en": "surprised", "ar": "متفاجئ", "emoji": "😮"}, {"en": "terrible", "ar": "سيئ جدًا / فظيع", "emoji": "😖"}]}, {"title": "الأعداد الترتيبية (Ordinal Numbers: 1st – 20th)", "items": [{"en": "1st - first", "speak": "first", "ar": "الأول", "emoji": "🥇"}, {"en": "2nd - second", "speak": "second", "ar": "الثاني", "emoji": "🥈"}, {"en": "3rd - third", "speak": "third", "ar": "الثالث", "emoji": "🥉"}, {"en": "4th - fourth", "speak": "fourth", "ar": "الرابع", "emoji": "4️⃣"}, {"en": "5th - fifth", "speak": "fifth", "ar": "الخامس", "emoji": "5️⃣"}, {"en": "6th - sixth", "speak": "sixth", "ar": "السادس", "emoji": "6️⃣"}, {"en": "7th - seventh", "speak": "seventh", "ar": "السابع", "emoji": "7️⃣"}, {"en": "8th - eighth", "speak": "eighth", "ar": "الثامن", "emoji": "8️⃣"}, {"en": "9th - ninth", "speak": "ninth", "ar": "التاسع", "emoji": "9️⃣"}, {"en": "10th - tenth", "speak": "tenth", "ar": "العاشر", "emoji": "🔟"}, {"en": "11th - eleventh", "speak": "eleventh", "ar": "الحادي عشر", "emoji": "🔢"}, {"en": "12th - twelfth", "speak": "twelfth", "ar": "الثاني عشر", "emoji": "🔢"}, {"en": "13th - thirteenth", "speak": "thirteenth", "ar": "الثالث عشر", "emoji": "🔢"}, {"en": "14th - fourteenth", "speak": "fourteenth", "ar": "الرابع عشر", "emoji": "🔢"}, {"en": "15th - fifteenth", "speak": "fifteenth", "ar": "الخامس عشر", "emoji": "🔢"}, {"en": "16th - sixteenth", "speak": "sixteenth", "ar": "السادس عشر", "emoji": "🔢"}, {"en": "17th - seventeenth", "speak": "seventeenth", "ar": "السابع عشر", "emoji": "🔢"}, {"en": "18th - eighteenth", "speak": "eighteenth", "ar": "الثامن عشر", "emoji": "🔢"}, {"en": "19th - nineteenth", "speak": "nineteenth", "ar": "التاسع عشر", "emoji": "🔢"}, {"en": "20th - twentieth", "speak": "twentieth", "ar": "العشرون", "emoji": "🏁"}]}], "listenRepeat": [{"en": "The movie was exciting and fantastic.", "ar": "كان الفيلم مشوّقًا ورائعًا."}, {"en": "She was surprised on her birthday.", "ar": "كانت متفاجئة في يوم ميلادها."}, {"en": "He came in first place!", "ar": "حصل على المركز الأول!"}, {"en": "A lion is more dangerous than a cat.", "ar": "الأسد أخطر من القطة."}], "grammar": [{"title": "1. فعل الكينونة في الماضي (Verb to be in the Past: was / were)", "explain": "نستخدم <b>was</b> مع المفرد (I, He, She, It) ونستخدم <b>were</b> مع الجمع و (You, We, They). وفي النفي نضيف not فتصبح <b>wasn't / weren't</b>.", "headers": ["الضمير", "الإثبات", "النفي", "مثال"], "rows": [["I / He / She / It", "was", "wasn't", "She was happy yesterday."], ["You / We / They", "were", "weren't", "They were at school."]], "examples": [{"en": "I was afraid of the dark.", "ar": "كنت خائفًا من الظلام."}, {"en": "We were surprised!", "ar": "كنا متفاجئين!"}, {"en": "It wasn't dirty.", "ar": "لم يكن متسخًا."}]}, {"title": "2. ظروف التكرار (Adverbs of Frequency)", "explain": "تُستخدم للتعبير عن عدد مرات حدوث الفعل، وتأتي عادةً <b>قبل الفعل الرئيسي</b> و<b>بعد verb to be</b>.", "headers": ["الظرف", "المعنى", "النسبة التقريبية"], "rows": [["always", "دائمًا", "100%"], ["usually", "عادةً", "80%"], ["sometimes", "أحيانًا", "50%"], ["never", "أبدًا", "0%"]], "examples": [{"en": "I always do my homework.", "ar": "أنا دائمًا أحل واجبي."}, {"en": "He is never late.", "ar": "هو لا يتأخر أبدًا."}]}, {"title": "3. المقارنة والتفضيل (Comparatives & Superlatives)", "explain": "في <b>المقارنة</b> بين شيئين نضيف <b>-er + than</b> للصفة القصيرة، أو <b>more + الصفة + than</b> للصفة الطويلة. وفي <b>التفضيل</b> نضيف <b>the + -est</b> للصفة القصيرة، أو <b>the most + الصفة</b> للصفة الطويلة.", "headers": ["الصفة", "المقارنة (Comparative)", "التفضيل (Superlative)"], "rows": [["fast (قصيرة)", "faster than", "the fastest"], ["dirty (تنتهي بـ y)", "dirtier than", "the dirtiest"], ["beautiful (طويلة)", "more beautiful than", "the most beautiful"], ["dangerous (طويلة)", "more dangerous than", "the most dangerous"]], "examples": [{"en": "This flower is more beautiful than that one.", "ar": "هذه الزهرة أجمل من تلك."}, {"en": "Math is my favorite subject.", "ar": "الرياضيات هي مادتي المفضلة."}, {"en": "This is the most exciting game.", "ar": "هذه أكثر لعبة مشوّقة."}]}], "exercises": [{"type": "listen_choose", "prompt": "استمع ثم اختر الكلمة الصحيحة:", "speak": "surprised", "options": ["surprised", "afraid", "dirty", "naughty"], "answer": "surprised", "explain": "الكلمة المنطوقة هي surprised وتعني متفاجئ."}, {"type": "fill", "prompt": "أكمل الجملة بالفعل الماضي المناسب (was / were): They ___ very happy yesterday.", "options": ["was", "were", "is", "am"], "answer": "were", "explain": "الضمير They (جمع) يأخذ were في الماضي."}, {"type": "true_false", "prompt": "صح أم خطأ: The ordinal number for 3 is 'third (3rd)'.", "options": ["True (صح)", "False (خطأ)"], "answer": "True (صح)", "explain": "صحيح! العدد الترتيبي لـ 3 هو third (3rd)."}, {"type": "listen_complete", "prompt": "استمع وأكمل الكلمة الناقصة: This book is ___!", "speak": "This book is fantastic!", "answer": "fantastic", "hint": "تبدأ بحرف f وتعني رائع", "explain": "الجملة الكاملة: This book is fantastic!"}], "game": {"type": "match", "title": "لعبة التوصيل (Match the Word)", "instruction": "اختر الكلمة الإنجليزية ثم اضغط على معناها الصحيح بالعربية!", "pairs": [{"en": "beautiful", "ar": "جميل 🌸"}, {"en": "dangerous", "ar": "خطير ⚠️"}, {"en": "brilliant", "ar": "ذكي / بارع 💡"}, {"en": "naughty", "ar": "شقي 😜"}, {"en": "terrible", "ar": "فظيع 😖"}]}, "quiz": [{"qType": "mcq", "q": "What does 'exciting' mean?", "options": ["متسخ", "مشوّق ومثير", "خائف", "شقي"], "answer": "مشوّق ومثير", "explain": "exciting تعني مشوّق ومثير."}, {"qType": "mcq", "q": "Yesterday, she ___ at the park.", "options": ["were", "was", "are", "am"], "answer": "was", "explain": "نستخدم was مع الضمير المفرد she في الماضي."}, {"qType": "mcq", "q": "What is the ordinal number for 12?", "options": ["twelve", "twelveth", "twelfth", "second"], "answer": "twelfth", "explain": "العدد الترتيبي لـ 12 هو twelfth (12th)."}, {"qType": "listen", "q": "استمع واختر الكلمة الصحيحة:", "speak": "dangerous", "options": ["different", "dirty", "dangerous", "brilliant"], "answer": "dangerous", "explain": "الكلمة المنطوقة هي dangerous (خطير)."}, {"qType": "unscramble", "q": "رتب الكلمات لتكوين جملة صحيحة:", "words": ["is", "My", "color", "favorite", "pink."], "answer": "My favorite color is pink.", "explain": "الترتيب الصحيح: My favorite color is pink."}, {"qType": "mcq", "q": "The opposite of 'clean' is ___.", "options": ["beautiful", "dirty", "brilliant", "great"], "answer": "dirty", "explain": "عكس clean (نظيف) هو dirty (متسخ)."}, {"qType": "mcq", "q": "A shark is ___ dangerous than a goldfish.", "options": ["most", "more", "very", "the"], "answer": "more", "explain": "في المقارنة للصفات الطويلة نستخدم more ... than."}, {"qType": "mcq", "q": "We ___ at the museum last Friday.", "options": ["was", "were", "is", "am"], "answer": "were", "explain": "الضمير We يأخذ were في الماضي."}, {"qType": "mcq", "q": "What is the ordinal number for 5?", "options": ["five", "fiveth", "fifth", "fifteen"], "answer": "fifth", "explain": "العدد الترتيبي لـ 5 هو fifth (5th)."}, {"qType": "listen", "q": "استمع واختر الكلمة الصحيحة:", "speak": "naughty", "options": ["naughty", "afraid", "fantastic", "terrible"], "answer": "naughty", "explain": "الكلمة المنطوقة هي naughty (شقي)."}], "reading": {"title": "A Day at the Zoo (جزء مختصر)", "text": "Yesterday was my favorite day! I was at the zoo with my family. The park was very beautiful. We saw a big lion and a brilliant parrot. We were very happy!", "translation": "كان أمس يومي المفضل! كنت في حديقة الحيوان مع عائلتي. كانت الحديقة جميلة جدًا. رأينا أسدًا كبيرًا وببغاءً ذكيًا. كنا سعداء جدًا!", "questions": [{"q": "Where was the writer yesterday?", "options": ["At school", "At the zoo", "At home"], "answer": "At the zoo", "explain": "ورد في النص: I was at the zoo."}, {"q": "True or False: The park was beautiful.", "options": ["True (صح)", "False (خطأ)"], "answer": "True (صح)", "explain": "صحيح! The park was very beautiful."}]}, "spelling": [{"word": "beautiful", "display": "b e a u t i _ u l", "missing": "f", "options": ["f", "p", "v", "t"], "ar": "جميل 🌸"}, {"word": "dirty", "display": "d i r _ y", "missing": "t", "options": ["t", "d", "k", "p"], "ar": "متسخ 🥾"}, {"word": "afraid", "display": "a f r a _ d", "missing": "i", "options": ["i", "e", "o", "u"], "ar": "خائف 😨"}, {"word": "dangerous", "display": "d a n _ e r o u s", "missing": "g", "options": ["g", "j", "k", "c"], "ar": "خطير ⚠️"}, {"word": "exciting", "display": "e x c i _ i n g", "missing": "t", "options": ["t", "d", "s", "r"], "ar": "مشوّق 🎢"}]}, {"id": "unit1", "starNum": 2, "badge": "Unit 1", "titleEn": "Unit 1: Family Events", "titleAr": "الوحدة الأولى: مناسبات العائلة", "theme": {"primary": "#2563eb", "secondary": "#38bdf8", "bg": "#eff6ff", "border": "#93c5fd", "dark": "#1d4ed8"}, "icon": "👨‍👩‍👧‍👦", "objectives": ["التعرف على أفراد العائلة والصفات الشخصية ونطقها الصحيح.", "السؤال بـ How often والإجابة باستخدام ظروف التكرار الستة.", "السؤال عن الملكية بـ Whose واستخدام ضمائر الملكية (Possessive Pronouns)."], "vocabGroups": [{"title": "أفراد العائلة (Family Members)", "items": [{"en": "aunt", "ar": "عمة / خالة", "emoji": "👩"}, {"en": "uncle", "ar": "عم / خال", "emoji": "👨"}, {"en": "cousin", "ar": "ابن/بنت العم أو الخال", "emoji": "🧒"}, {"en": "parent", "ar": "أحد الوالدين", "emoji": "👨‍👩"}, {"en": "son", "ar": "ابن", "emoji": "👦"}, {"en": "daughter", "ar": "ابنة", "emoji": "👧"}, {"en": "grandson", "ar": "حفيد", "emoji": "👶"}, {"en": "granddaughter", "ar": "حفيدة", "emoji": "👧"}, {"en": "grown-up", "ar": "شخص بالغ / كبير", "emoji": "🧑"}]}, {"title": "الصفات الشخصية (Adjectives)", "items": [{"en": "chatty", "ar": "كثير الكلام", "emoji": "🗣️"}, {"en": "helpful", "ar": "متعاون / مساعد", "emoji": "🤝"}, {"en": "kind", "ar": "لطيف / طيب", "emoji": "💖"}, {"en": "lazy", "ar": "كسول", "emoji": "🦥"}, {"en": "strong", "ar": "قوي", "emoji": "💪"}, {"en": "tired", "ar": "متعب", "emoji": "😴"}, {"en": "weak", "ar": "ضعيف", "emoji": "🥀"}]}], "listenRepeat": [{"en": "How often do you walk in the park?", "ar": "كم مرة تمشي في الحديقة؟"}, {"en": "I always walk in the morning.", "ar": "أنا دائمًا أمشي في الصباح."}, {"en": "I never forget to feed the cat.", "ar": "أنا لا أنسى أبدًا إطعام القطة."}, {"en": "Whose dress was that? Was it yours?", "ar": "لمن كان ذلك الفستان؟ هل كان لكِ؟"}], "grammar": [{"title": "1. السؤال بـ How often وظروف التكرار (Adverbs of Frequency)", "explain": "نسأل بـ <b>How often</b> بمعنى (كم مرة...؟) للسؤال عن تكرار الفعل، ونجيب باستخدام أحد ظروف التكرار الستة حسب عدد المرات.", "headers": ["الظرف", "المعنى بالعربية", "مثال مترجم"], "rows": [["always", "دائمًا (100%)", "I always walk in the morning."], ["usually", "عادةً (80%)", "She usually visits her aunt."], ["often", "غالبًا (70%)", "We often play with our cousins."], ["sometimes", "أحيانًا (50%)", "He sometimes feels tired."], ["rarely", "نادرًا (15%)", "It happens very rarely."], ["never", "أبدًا (0%)", "I never forget to feed the cat."]], "examples": [{"en": "How often do you walk in the park?", "ar": "كم مرة تمشي في الحديقة؟"}, {"en": "I always walk in the morning.", "ar": "أنا دائمًا أمشي في الصباح."}, {"en": "I never forget to feed the cat.", "ar": "لا أنسى أبدًا إطعام القطة."}, {"en": "It happens very rarely.", "ar": "يحدث ذلك نادرًا جدًا."}]}, {"title": "2. ضمائر الملكية مع Whose (Possessive Pronouns)", "explain": "نسأل بـ <b>Whose</b> بمعنى (لمن هذا الشيء؟). وتأتي <b>ضمائر الملكية</b> في نهاية الجملة <b>بدون اسم بعدها</b>.", "headers": ["الضمير الشخصي", "ضمير الملكية", "المعنى"], "rows": [["I (أنا)", "mine", "لي / ملكي"], ["You (أنت/أنتم)", "yours", "لك / ملكك"], ["He (هو)", "his", "له / ملكه"], ["She (هي)", "hers", "لها / ملكها"], ["We (نحن)", "ours", "لنا / ملكنا"], ["They (هم)", "theirs", "لهم / ملكهم"]], "examples": [{"en": "Whose dress was that?", "ar": "لمن كان ذلك الفستان؟"}, {"en": "Was it yours?", "ar": "هل كان لكِ؟"}, {"en": "It wasn't ours. It was theirs.", "ar": "لم يكن لنا. كان لهم."}]}, {"title": "3. الكلمات الرسمية وغير الرسمية للعائلة (Formal vs. Informal Words)", "explain": "في مراجعة الوحدة الأولى، نتعلم تحويل أسماء أفراد العائلة من الصيغة غير الرسمية (الودية) إلى الصيغة الرسمية.", "headers": ["غير رسمي (Informal)", "رسمي (Formal)", "المعنى"], "rows": [["daddy", "father", "أب"], ["mommy", "mother", "أم"], ["granny", "grandmother", "جدة"]], "examples": [{"en": "Your mom and dad are your parents.", "ar": "أمك وأبوك هما والداك (parents)."}]}], "exercises": [{"type": "listen_choose", "prompt": "استمع ثم اختر الصفة الصحيحة:", "speak": "helpful", "options": ["helpful", "lazy", "weak", "chatty"], "answer": "helpful", "explain": "الكلمة المنطوقة هي helpful وتعني متعاون."}, {"type": "fill", "prompt": "اختر ضمير الملكية الصحيح: This bag belongs to Sara. It is ___.", "options": ["his", "hers", "mine", "theirs"], "answer": "hers", "explain": "سارة (She) تأخذ ضمير الملكية hers."}, {"type": "find_mistake", "prompt": "اكتشف الخطأ في الجملة واختر التصحيح الصحيح: 'Who dress was that?'", "options": ["Whose dress was that?", "What dress was that?", "Where dress was that?"], "answer": "Whose dress was that?", "explain": "نستخدم Whose للسؤال عن الملكية وليس Who."}, {"type": "listen_complete", "prompt": "استمع وأكمل الكلمة الناقصة: I ___ walk in the morning.", "speak": "I always walk in the morning.", "answer": "always", "hint": "تعني دائمًا", "explain": "الجملة الكاملة: I always walk in the morning."}, {"type": "fill", "prompt": "من مراجعة الكتاب: Sabah likes to talk a lot. She is very ___.", "options": ["chatty", "lazy", "weak", "tired"], "answer": "chatty", "explain": "من يتحدث كثيرًا يُوصف بأنه chatty."}, {"type": "fill", "prompt": "من مراجعة الكتاب: What is the formal word for 'granny'?", "options": ["mother", "grandmother", "aunt", "daughter"], "answer": "grandmother", "explain": "الكلمة الرسمية لـ granny هي grandmother."}], "game": {"type": "memory", "title": "لعبة الذاكرة (Memory Game)", "instruction": "اقلب البطاقات للعثور على كل كلمة إنجليزية ومعناها العربي!", "pairs": [{"en": "aunt", "ar": "عمة / خالة"}, {"en": "cousin", "ar": "ابن العم"}, {"en": "kind", "ar": "لطيف"}, {"en": "strong", "ar": "قوي"}]}, "quiz": [{"qType": "mcq", "q": "My father's brother is my ___.", "options": ["aunt", "uncle", "son", "cousin"], "answer": "uncle", "explain": "أخو الأب هو العم (uncle)."}, {"qType": "mcq", "q": "___ often do you visit your grandparents?", "options": ["What", "Whose", "How", "Where"], "answer": "How", "explain": "نسأل عن عدد المرات بـ How often."}, {"qType": "mcq", "q": "It wasn't ours. It was ___.", "options": ["they", "them", "theirs", "their"], "answer": "theirs", "explain": "ضمير الملكية في آخر الجملة بدون اسم هو theirs."}, {"qType": "listen", "q": "استمع واختر الكلمة الصحيحة:", "speak": "tired", "options": ["kind", "tired", "weak", "lazy"], "answer": "tired", "explain": "الكلمة المنطوقة هي tired (متعب)."}, {"qType": "unscramble", "q": "رتب الكلمات لتكوين سؤال صحيح:", "words": ["dress", "Whose", "that?", "was"], "answer": "Whose dress was that?", "explain": "الترتيب الصحيح: Whose dress was that?"}, {"qType": "mcq", "q": "Your mom and dad are your ___.", "options": ["cousins", "parents", "uncles", "grandsons"], "answer": "parents", "explain": "الأم والأب يُطلق عليهما parents."}, {"qType": "unscramble", "q": "رتب الكلمات لتكوين سؤال (من مراجعة الكتاب):", "words": ["often", "do", "How", "games", "in", "park", "the", "you", "play", "?"], "answer": "How often do you play games in the park ?", "explain": "الترتيب الصحيح: How often do you play games in the park?"}, {"qType": "mcq", "q": "My uncle's son is my ___.", "options": ["brother", "cousin", "parent", "grandson"], "answer": "cousin", "explain": "ابن العم هو cousin."}, {"qType": "mcq", "q": "What is the formal word for 'daddy'?", "options": ["uncle", "father", "son", "parent"], "answer": "father", "explain": "الكلمة الرسمية لـ daddy هي father."}, {"qType": "mcq", "q": "This book belongs to me. It is ___.", "options": ["my", "mine", "yours", "ours"], "answer": "mine", "explain": "ضمير الملكية للمتكلم في نهاية الجملة هو mine."}], "reading": {"title": "My Favorite Photo – Page 18 (جزء من النص)", "text": "My favorite photo is of my family in the park. You can see my parents. They're having a picnic. My two cousins are playing with their football. They're kind and helpful! My Aunty Maha is very chatty. All my family is in the photo, and I love it!", "translation": "صورتي المفضلة هي لعائلتي في الحديقة. يمكنك رؤية والديّ وهما في نزهة. ابنا عمي الاثنان يلعبان بكرة القدم، وهما لطيفان ومتعاونان! عمتي مها كثيرة الكلام. كل عائلتي في الصورة وأنا أحبها!", "questions": [{"q": "True or False: Mom and Dad are having a picnic.", "options": ["True (صح)", "False (خطأ)"], "answer": "True (صح)", "explain": "صحيح! You can see my parents. They're having a picnic."}, {"q": "How many cousins are playing football?", "options": ["Two", "Three", "Five"], "answer": "Two", "explain": "ورد في النص: My two cousins."}, {"q": "My Aunty Maha is very ___.", "options": ["lazy", "chatty", "weak"], "answer": "chatty", "explain": "ورد في النص: My Aunty Maha is very chatty."}]}, "spelling": [{"word": "aunt", "display": "a u _ t", "missing": "n", "options": ["n", "m", "r", "l"], "ar": "عمة / خالة 👩"}, {"word": "cousin", "display": "c o u _ i n", "missing": "s", "options": ["s", "z", "c", "x"], "ar": "ابن/بنت العم 🧒"}, {"word": "helpful", "display": "h e l _ f u l", "missing": "p", "options": ["p", "b", "t", "k"], "ar": "متعاون 🤝"}, {"word": "strong", "display": "s t r o _ g", "missing": "n", "options": ["n", "m", "r", "l"], "ar": "قوي 💪"}, {"word": "tired", "display": "t i _ e d", "missing": "r", "options": ["r", "l", "n", "d"], "ar": "متعب 😴"}]}, {"id": "unit2", "starNum": 3, "badge": "Unit 2", "titleEn": "Unit 2: Chores", "titleAr": "الوحدة الثانية: الأعمال المنزلية", "theme": {"primary": "#16a34a", "secondary": "#f97316", "bg": "#f0fdf4", "border": "#86efac", "dark": "#15803d"}, "icon": "🧹", "objectives": ["معرفة مفردات الأعمال المنزلية والروتين اليومي وأدوات التنظيف.", "التمييز بين المضارع البسيط (Simple Present) والمضارع المستمر (Present Progressive).", "استخدام Can لتقديم العروض (Offers) والطلبات (Requests) بأدب."], "vocabGroups": [{"title": "الروتين اليومي ومفردات الوحدة (Daily Life & Vocabulary)", "items": [{"en": "wake up", "ar": "يستيقظ", "emoji": "⏰"}, {"en": "get up", "ar": "ينهض من السرير", "emoji": "🛏️"}, {"en": "get dressed", "ar": "يرتدي ملابسه", "emoji": "👕"}, {"en": "get undressed", "ar": "يخلع ملابسه", "emoji": "🧥"}, {"en": "catch the bus", "ar": "يلحق بالحافلة", "emoji": "🚌"}, {"en": "get on", "ar": "يركب (الحافلة)", "emoji": "⬆️"}, {"en": "get off", "ar": "ينزل (من الحافلة)", "emoji": "⬇️"}, {"en": "comic book", "ar": "قصة مصورة", "emoji": "📚"}, {"en": "grandparents", "ar": "الأجداد", "emoji": "👴👵"}, {"en": "leaf / leaves", "speak": "leaf, leaves", "ar": "ورقة شجر / أوراق", "emoji": "🍃"}, {"en": "ride", "ar": "يركب دراجة/خيل", "emoji": "🚲"}, {"en": "trash can", "ar": "سلة المهملات", "emoji": "🗑️"}]}, {"title": "أعمال المنزل وأدوات التنظيف (Chores & Tools)", "items": [{"en": "clear the table", "ar": "ينظف الطاولة", "emoji": "🍽️"}, {"en": "set the table", "ar": "يرتب الطاولة", "emoji": "🍴"}, {"en": "cut the grass", "ar": "يقص العشب", "emoji": "🌿"}, {"en": "feed the animals", "ar": "يطعم الحيوانات", "emoji": "🐱"}, {"en": "make the bed", "ar": "يرتب السرير", "emoji": "🛏️"}, {"en": "sweep the floor", "ar": "يكنس الأرض", "emoji": "🧹"}, {"en": "take out the trash", "ar": "يُخرج القمامة", "emoji": "🗑️"}, {"en": "wash the dishes", "ar": "يغسل الصحون", "emoji": "🫧"}, {"en": "broom", "ar": "مكنسة يدوية", "emoji": "🧹"}, {"en": "bucket", "ar": "دلو", "emoji": "🪣"}, {"en": "dustpan", "ar": "مجرود / مجرفة غبار", "emoji": "🧹"}]}], "listenRepeat": [{"en": "What are you doing? I'm reading.", "ar": "ماذا تفعل الآن؟ أنا أقرأ."}, {"en": "I always read comic books.", "ar": "أنا دائمًا أقرأ القصص المصورة."}, {"en": "Can you sweep the floor for me?", "ar": "هل يمكنك كنس الأرض من أجلي؟"}, {"en": "Can I take out the trash for you?", "ar": "هل يمكنني إخراج القمامة عنك؟"}], "grammar": [{"title": "1. المضارع البسيط مقابل المضارع المستمر (Simple Present vs. Present Progressive)", "explain": "نستخدم <b>المضارع البسيط</b> للعادات والروتين (مع كلمات مثل always, every day). ونستخدم <b>المضارع المستمر (am/is/are + V-ing)</b> للأحداث التي تقع <b>الآن</b> في لحظة الكلام.", "headers": ["الزمن", "الاستخدام", "التركيب", "مثال"], "rows": [["Simple Present", "العادات والروتين", "Verb (أو +s مع he/she/it)", "I always read comic books."], ["Present Progressive", "يحدث الآن", "am / is / are + Verb-ing", "I'm reading right now."]], "examples": [{"en": "What are you doing?", "ar": "ماذا تفعل الآن؟"}, {"en": "I'm reading.", "ar": "أنا أقرأ (الآن)."}, {"en": "I always read comic books.", "ar": "أنا دائمًا أقرأ القصص المصورة."}]}, {"title": "2. استخدام Can للعروض والطلبات (Can – Offers and Requests)", "explain": "لـ <b>الطلب (Request)</b> نقول: <b>Can you + الفعل ... for me?</b>. ولـ <b>العرض/المساعدة (Offer)</b> نقول: <b>Can I + الفعل ... for you?</b>.", "headers": ["النوع", "القاعدة", "مثال"], "rows": [["طلب (Request)", "Can you + فعل بدون إضافة ...?", "Can you sweep the floor for me?"], ["عرض (Offer)", "Can I + فعل بدون إضافة ...?", "Can I take out the trash for you?"]], "examples": [{"en": "Can you sweep the floor for me?", "ar": "هل يمكنك كنس الأرض من أجلي؟"}, {"en": "Can I take out the trash for you?", "ar": "هل يمكنني إخراج القمامة عنك؟"}]}, {"title": "3. الفرق بين كلمة leaves كاسم وكفعل (ملاحظة مراجعة الوحدة)", "explain": "كلمة <b>leaves</b> لها معنيان مختلفان حسب موقعها في الجملة: كـ <b>اسم جمع</b> تعني (أوراق الشجر)، وكـ <b>فعل مضارع</b> تعني (يغادر).", "headers": ["الجملة", "النوع", "المعنى"], "rows": [["There are some leaves on the floor.", "اسم (Noun)", "أوراق شجر"], ["The bus always leaves at 4 p.m.", "فعل (Verb)", "يغادر"]], "examples": [{"en": "There are some leaves on the floor.", "ar": "توجد بعض أوراق الشجر على الأرض."}, {"en": "The bus always leaves at 4 p.m.", "ar": "تغادر الحافلة دائمًا الساعة 4 مساءً."}]}], "exercises": [{"type": "listen_choose", "prompt": "استمع واختر العمل المنزلي الصحيح:", "speak": "wash the dishes", "options": ["wash the dishes", "make the bed", "cut the grass", "set the table"], "answer": "wash the dishes", "explain": "العبارة المنطوقة هي wash the dishes (غسل الصحون)."}, {"type": "fill", "prompt": "اختر الفعل الصحيح: Look! She ___ the floor now.", "options": ["sweeps", "is sweeping", "sweep", "sweeping"], "answer": "is sweeping", "explain": "وجود كلمة Look و now يدل على المضارع المستمر (is sweeping)."}, {"type": "true_false", "prompt": "صح أم خطأ: 'Can I take out the trash for you?' is an Offer (عرض مساعدة).", "options": ["True (صح)", "False (خطأ)"], "answer": "True (صح)", "explain": "صحيح! Can I ... for you? يُستخدم لعرض المساعدة."}, {"type": "listen_complete", "prompt": "استمع وأكمل الكلمة الناقصة: Use a ___ to sweep the floor.", "speak": "Use a broom to sweep the floor.", "answer": "broom", "hint": "تعني مكنسة يدوية", "explain": "الجملة الكاملة: Use a broom to sweep the floor."}, {"type": "fill", "prompt": "من مراجعة الكتاب: My mom gives me a ___ to school every morning.", "options": ["ride", "broom", "bucket", "leaf"], "answer": "ride", "explain": "give someone a ride تعني يوصله بالسيارة."}, {"type": "fill", "prompt": "من مراجعة الكتاب: Germs and bacteria love ___ places.", "options": ["clean", "tidy", "dirty"], "answer": "dirty", "explain": "الجراثيم والبكتيريا تحب الأماكن المتسخة (dirty)."}], "game": {"type": "drag_sort", "title": "لعبة التصنيف (Drag & Place: Offer or Request?)", "instruction": "اضغط على الجملة ثم اختر هل هي طلب (Request) أم عرض مساعدة (Offer)!", "categories": ["Request (طلب)", "Offer (عرض مساعدة)"], "items": [{"text": "Can you sweep the floor for me?", "cat": "Request (طلب)"}, {"text": "Can I take out the trash for you?", "cat": "Offer (عرض مساعدة)"}, {"text": "Can you set the table for me?", "cat": "Request (طلب)"}, {"text": "Can I wash the dishes for you?", "cat": "Offer (عرض مساعدة)"}]}, "quiz": [{"qType": "mcq", "q": "We use a ___ and a dustpan to sweep the floor.", "options": ["comic book", "broom", "bus", "leaf"], "answer": "broom", "explain": "نستخدم المكنسة (broom) مع المجرود (dustpan) لكنس الأرض."}, {"qType": "mcq", "q": "What are you doing? — I ___ my bed.", "options": ["make", "makes", "am making", "made"], "answer": "am making", "explain": "السؤال في المضارع المستمر فتكون الإجابة am making."}, {"qType": "mcq", "q": "Can ___ help me clear the table?", "options": ["I", "you", "my", "me"], "answer": "you", "explain": "عند الطلب من شخص آخر نقول Can you...؟"}, {"qType": "listen", "q": "استمع واختر العبارة الصحيحة:", "speak": "feed the animals", "options": ["clear the table", "feed the animals", "catch the bus", "wake up"], "answer": "feed the animals", "explain": "العبارة المنطوقة هي feed the animals (إطعام الحيوانات)."}, {"qType": "unscramble", "q": "رتب الكلمات لتكوين جملة صحيحة:", "words": ["read", "I", "comic", "always", "books."], "answer": "I always read comic books.", "explain": "الترتيب الصحيح: I always read comic books."}, {"qType": "mcq", "q": "___ Qassim doing his homework now? — No, he isn't.", "options": ["Do", "Does", "Is", "Are"], "answer": "Is", "explain": "السؤال في المضارع المستمر للمفرد (Qassim) يبدأ بـ Is."}, {"qType": "mcq", "q": "I need a broom because I want to ___ the floor.", "options": ["sweep", "wash", "cut", "feed"], "answer": "sweep", "explain": "نستخدم المكنسة (broom) لكنس الأرض (sweep the floor)."}, {"qType": "mcq", "q": "I ___ up at 6:00 a.m. every day.", "options": ["wake", "waking", "am waking", "wakes"], "answer": "wake", "explain": "every day تدل على المضارع البسيط (wake)."}, {"qType": "mcq", "q": "In 'The bus always leaves at 4 p.m.', the word 'leaves' is a ___.", "options": ["Noun (اسم)", "Verb (فعل)", "Adjective (صفة)"], "answer": "Verb (فعل)", "explain": "هنا leaves فعل مضارع بمعنى يغادر."}, {"qType": "mcq", "q": "Before dinner, we ___ the table.", "options": ["set", "cut", "ride", "catch"], "answer": "set", "explain": "نرتب الطاولة قبل العشاء: set the table."}], "reading": {"title": "Family Life: Noura – Page 30 (جزء من النص)", "text": "We wake up at 6 a.m. every day and help our parents with breakfast. I set the table, and my brother clears the table. My mom cooks, and my dad washes the dishes. We usually catch the bus to school. I go to sleep at 9 p.m.", "translation": "نستيقظ الساعة 6 صباحًا كل يوم ونساعد والدينا في الإفطار. أنا أرتب الطاولة وأخي ينظفها. أمي تطبخ وأبي يغسل الصحون. عادةً نلحق بالحافلة للمدرسة. وأنام الساعة 9 مساءً.", "questions": [{"q": "What time does Noura wake up?", "options": ["6 a.m.", "8 a.m.", "9 p.m."], "answer": "6 a.m.", "explain": "ورد في النص: We wake up at 6 a.m."}, {"q": "Who washes the dishes?", "options": ["Noura", "Her dad", "Her brother"], "answer": "Her dad", "explain": "ورد في النص: my dad washes the dishes."}, {"q": "True or False: Noura goes to sleep at 9 p.m.", "options": ["True (صح)", "False (خطأ)"], "answer": "True (صح)", "explain": "صحيح! I go to sleep at 9 p.m."}]}, "spelling": [{"word": "broom", "display": "b r o o _", "missing": "m", "options": ["m", "n", "p", "t"], "ar": "مكنسة يدوية 🧹"}, {"word": "bucket", "display": "b u _ k e t", "missing": "c", "options": ["c", "s", "t", "g"], "ar": "دلو 🪣"}, {"word": "sweep", "display": "s w e _ p", "missing": "e", "options": ["e", "a", "i", "o"], "ar": "يكنس 🧹"}, {"word": "dishes", "display": "d i s _ e s", "missing": "h", "options": ["h", "k", "t", "r"], "ar": "صحون 🫧"}, {"word": "trash", "display": "t r a _ h", "missing": "s", "options": ["s", "c", "z", "t"], "ar": "قمامة 🗑️"}]}, {"id": "unit3", "starNum": 4, "badge": "Unit 3", "titleEn": "Unit 3: Stories", "titleAr": "الوحدة الثالثة: القصص", "theme": {"primary": "#9333ea", "secondary": "#facc15", "bg": "#faf5ff", "border": "#d8b4fe", "dark": "#7e22ce"}, "icon": "📖", "objectives": ["حفظ أفعال ومفردات القصص والكلمات الإضافية ونطقها الصحيح.", "تكوين جمل في الماضي البسيط (الإثبات والنفي) باستخدام الأفعال المنتظمة وغير المنتظمة.", "تكوين أسئلة في الماضي البسيط بـ Did والإجابة عليها بإجابات قصيرة."], "vocabGroups": [{"title": "أفعال وصفات القصص (Story Vocabulary)", "items": [{"en": "clap", "ar": "يصفّق", "emoji": "👏"}, {"en": "jump", "ar": "يقفز", "emoji": "🦘"}, {"en": "nice", "ar": "لطيف", "emoji": "😊"}, {"en": "old", "ar": "قديم / كبير السن", "emoji": "👴"}, {"en": "open", "ar": "يفتح", "emoji": "🚪"}, {"en": "young", "ar": "صغير السن", "emoji": "🧒"}, {"en": "call", "ar": "يتصل / ينادي", "emoji": "📞"}, {"en": "carry", "ar": "يحمل", "emoji": "📦"}, {"en": "climb", "ar": "يتسلق", "emoji": "🧗"}, {"en": "cry", "ar": "يبكي", "emoji": "😢"}, {"en": "dream", "ar": "يحلم", "emoji": "💭"}, {"en": "drop", "ar": "يُسقط", "emoji": "⬇️"}, {"en": "laugh", "ar": "يضحك", "emoji": "😂"}, {"en": "prefer", "ar": "يفضّل", "emoji": "⭐"}, {"en": "score", "ar": "يسجل هدفًا/نقطة", "emoji": "⚽"}, {"en": "shout", "ar": "يصرخ", "emoji": "📢"}, {"en": "wait", "ar": "ينتظر", "emoji": "⏳"}, {"en": "e-mail", "ar": "يرسل بريدًا إلكترونيًا", "emoji": "📧"}, {"en": "fix", "ar": "يُصلح", "emoji": "🔧"}, {"en": "invite", "ar": "يدعو", "emoji": "💌"}, {"en": "need", "ar": "يحتاج", "emoji": "🙋"}, {"en": "plant", "ar": "يزرع", "emoji": "🌱"}, {"en": "rob", "ar": "يسرق", "emoji": "🦹"}, {"en": "stop", "ar": "يتوقف", "emoji": "🛑"}, {"en": "water", "ar": "يسقي", "emoji": "🚿"}]}, {"title": "الكلمات الإضافية (Extra Words)", "items": [{"en": "blessed", "ar": "مبارك", "emoji": "✨"}, {"en": "business", "ar": "عمل / تجارة", "emoji": "💼"}, {"en": "education", "ar": "التعليم", "emoji": "🎓"}, {"en": "faith", "ar": "إيمان / عقيدة", "emoji": "🕌"}, {"en": "globe", "ar": "الكرة الأرضية", "emoji": "🌍"}, {"en": "health", "ar": "الصحة", "emoji": "🩺"}, {"en": "leader", "ar": "قائد", "emoji": "👑"}, {"en": "mean", "ar": "يعني / لئيم", "emoji": "💬"}, {"en": "nation", "ar": "أمة / وطن", "emoji": "🇸🇦"}, {"en": "polite", "ar": "مؤدب", "emoji": "🙏"}, {"en": "population", "ar": "عدد السكان", "emoji": "👥"}, {"en": "push", "ar": "يدفع", "emoji": "👐"}, {"en": "Simple Future", "ar": "المستقبل البسيط", "emoji": "🔮"}, {"en": "vision", "ar": "رؤية", "emoji": "👁️"}, {"en": "yesterday", "ar": "أمس", "emoji": "📅"}]}], "listenRepeat": [{"en": "He jumped and shouted.", "ar": "هو قفز وصرخ."}, {"en": "He didn't laugh.", "ar": "هو لم يضحك."}, {"en": "Did you play with your friends? Yes, I did.", "ar": "هل لعبت مع أصدقائك؟ نعم، فعلت."}, {"en": "Did she win? No, she didn't.", "ar": "هل فازت؟ لا، لم تفز."}], "grammar": [{"title": "1. الماضي البسيط: الإثبات والنفي (Simple Past – Affirmative & Negative)", "explain": "في <b>الإثبات</b> نضيف <b>-ed</b> للفعل المنتظم، أو نستخدم التصريف الثاني للفعل غير المنتظم. وفي <b>النفي</b> نستخدم <b>didn't + الفعل في المصدر (بدون إضافات)</b>.", "headers": ["قاعدة إضافة -ed", "مثال (المضارع)", "الماضي (Past)"], "rows": [["معظم الأفعال: + ed", "jump / shout / laugh", "jumped / shouted / laughed"], ["ينتهي بـ e: + d", "invite / score", "invited / scored"], ["حرف ساكن + y: تحول إلى ied", "cry / carry", "cried / carried"], ["ساكن-علة-ساكن: نضاعف الأخير + ed", "stop / drop / clap / rob", "stopped / dropped / clapped / robbed"], ["أفعال غير منتظمة (تُحفظ)", "win / go / see / have", "won / went / saw / had"]], "examples": [{"en": "He jumped and shouted.", "ar": "هو قفز وصرخ."}, {"en": "He didn't laugh.", "ar": "هو لم يضحك."}]}, {"title": "2. السؤال والإجابات القصيرة (Simple Past – Questions & Short Answers)", "explain": "للسؤال في الماضي نبدأ بـ <b>Did + الفاعل + الفعل في المصدر</b>. ونجيب بـ <b>Yes, ... did</b> أو <b>No, ... didn't</b>.", "headers": ["السؤال", "إجابة الإثبات", "إجابة النفي"], "rows": [["Did you play with your friends?", "Yes, I did.", "No, I didn't."], ["Did she win?", "Yes, she did.", "No, she didn't."]], "examples": [{"en": "Did you play with your friends?", "ar": "هل لعبت مع أصدقائك؟"}, {"en": "Yes, I did.", "ar": "نعم، فعلت."}, {"en": "Did she win? No, she didn't.", "ar": "هل فازت؟ لا، لم تفز."}]}], "exercises": [{"type": "listen_choose", "prompt": "استمع واختر الفعل الصحيح:", "speak": "climb", "options": ["clap", "climb", "cry", "call"], "answer": "climb", "explain": "الكلمة المنطوقة هي climb (يتسلق)."}, {"type": "fill", "prompt": "اختر الماضي الصحيح للفعل (stop): The bus ___ near my house.", "options": ["stoped", "stopped", "stopping", "stops"], "answer": "stopped", "explain": "الفعل stop نضاعف الحرف الأخير p قبل إضافة ed فتصبح stopped."}, {"type": "find_mistake", "prompt": "اكتشف الخطأ في الجملة واختر الصحيح: 'He didn't laughed yesterday.'", "options": ["He didn't laugh yesterday.", "He don't laughed yesterday.", "He didn't laughing yesterday."], "answer": "He didn't laugh yesterday.", "explain": "بعد didn't يأتي الفعل في المصدر بدون ed."}, {"type": "listen_complete", "prompt": "استمع وأكمل الكلمة الناقصة: Did she ___? No, she didn't.", "speak": "Did she win? No, she didn't.", "answer": "win", "hint": "تعني تفوز", "explain": "الجملة الكاملة: Did she win? No, she didn't."}, {"type": "fill", "prompt": "من مراجعة الكتاب: We ___ the big tree.", "options": ["climbed", "carried", "cried", "robbed"], "answer": "climbed", "explain": "الفعل المناسب للشجرة هو climbed (تسلقنا)."}, {"type": "fill", "prompt": "من مراجعة الكتاب: My dad ___ some flowers in the garden yesterday.", "options": ["planted", "dropped", "shouted", "stopped"], "answer": "planted", "explain": "زرع الزهور في الحديقة: planted some flowers."}], "game": {"type": "unscramble_game", "title": "لعبة ترتيب الحروف (Word Scramble)", "instruction": "اختر الكلمة الصحيحة من الحروف المبعثرة!", "rounds": [{"scrambled": "P M U J", "hint": "يقفز 🦘", "options": ["jump", "clap", "drop"], "answer": "jump"}, {"scrambled": "T N A L P", "hint": "يزرع 🌱", "options": ["water", "plant", "climb"], "answer": "plant"}, {"scrambled": "H G U A L", "hint": "يضحك 😂", "options": ["shout", "laugh", "dream"], "answer": "laugh"}, {"scrambled": "E T I L O P", "hint": "مؤدب 🙏", "options": ["polite", "leader", "nation"], "answer": "polite"}]}, "quiz": [{"qType": "mcq", "q": "What is the past form of 'carry'?", "options": ["carryed", "carried", "caried", "carrys"], "answer": "carried", "explain": "نحول y إلى i ونضيف ed فتصبح carried."}, {"qType": "mcq", "q": "He ___ shout at his friend.", "options": ["didn't", "don't", "wasn't", "isn't"], "answer": "didn't", "explain": "لنفي الفعل الرئيسي في الماضي نستخدم didn't."}, {"qType": "mcq", "q": "Did you water the plants? — Yes, I ___.", "options": ["do", "did", "didn't", "was"], "answer": "did", "explain": "الإجابة القصيرة المثبتة لسؤال Did هي Yes, I did."}, {"qType": "listen", "q": "استمع واختر الكلمة الصحيحة:", "speak": "yesterday", "options": ["education", "yesterday", "vision", "population"], "answer": "yesterday", "explain": "الكلمة المنطوقة هي yesterday (أمس)."}, {"qType": "unscramble", "q": "رتب الكلمات لتكوين جملة صحيحة:", "words": ["and", "jumped", "He", "shouted."], "answer": "He jumped and shouted.", "explain": "الترتيب الصحيح: He jumped and shouted."}, {"qType": "mcq", "q": "Choose the correct negative form of 'Ahmed scored a goal yesterday.'", "options": ["Ahmed didn't scored a goal yesterday.", "Ahmed didn't score a goal yesterday.", "Ahmed don't score a goal yesterday."], "answer": "Ahmed didn't score a goal yesterday.", "explain": "بعد didn't يعود الفعل للمصدر (score)."}, {"qType": "mcq", "q": "Did you have class last Saturday? — No, I ___.", "options": ["did", "didn't", "don't", "wasn't"], "answer": "didn't", "explain": "الإجابة القصيرة المنفية لسؤال Did هي No, I didn't."}, {"qType": "mcq", "q": "What is the past form of 'drop'?", "options": ["droped", "dropped", "droping", "drops"], "answer": "dropped", "explain": "نضاعف حرف p ثم نضيف ed فتصبح dropped."}, {"qType": "mcq", "q": "What is the past form of 'win'?", "options": ["winned", "win", "won", "winning"], "answer": "won", "explain": "الفعل win غير منتظم وماضيه won."}, {"qType": "mcq", "q": "Yesterday, my dad ___ the broken chair.", "options": ["fixed", "fixes", "fixing", "fix"], "answer": "fixed", "explain": "وجود yesterday يدل على الماضي البسيط (fixed)."}], "irregularVerbs": [{"base": "win", "past": "won", "ar": "يفوز / فاز"}, {"base": "go", "past": "went", "ar": "يذهب / ذهب"}, {"base": "see", "past": "saw", "ar": "يرى / رأى"}, {"base": "have", "past": "had", "ar": "يملك / ملك"}, {"base": "do", "past": "did", "ar": "يفعل / فعل"}, {"base": "say", "past": "said", "ar": "يقول / قال"}, {"base": "give", "past": "gave", "ar": "يعطي / أعطى"}, {"base": "read", "past": "read (red)", "speak": "read, red", "ar": "يقرأ / قرأ"}], "reading": {"title": "Welcome to our great land! – Page 42 (جزء من النص)", "text": "One day, a group of foreign students arrived in Saudi. A group of Saudi students welcomed them to the country. They explained what Vision 2030 means: the future will be strong and bright with health and education! Then, they stopped to see the famous city of Al-Ula.", "translation": "في أحد الأيام وصلت مجموعة من الطلاب الأجانب إلى السعودية، ورحب بهم طلاب سعوديون. شرحوا لهم معنى رؤية 2030: سيكون المستقبل قويًا ومشرقًا بالصحة والتعليم! ثم توقفوا لرؤية مدينة العلا الشهيرة.", "questions": [{"q": "Where did the foreign students arrive?", "options": ["In Saudi", "In London", "In Egypt"], "answer": "In Saudi", "explain": "ورد في النص: arrived in Saudi."}, {"q": "True or False: They stopped to see Al-Ula.", "options": ["True (صح)", "False (خطأ)"], "answer": "True (صح)", "explain": "صحيح! they stopped to see the famous city of Al-Ula."}, {"q": "What is the past form of 'stop'?", "options": ["stoped", "stopped", "stops"], "answer": "stopped", "explain": "الماضي من stop هو stopped."}]}, "spelling": [{"word": "jump", "display": "j u _ p", "missing": "m", "options": ["m", "n", "l", "r"], "ar": "يقفز 🦘"}, {"word": "climb", "display": "c l i m _", "missing": "b", "options": ["b", "p", "d", "t"], "ar": "يتسلق 🧗"}, {"word": "laugh", "display": "l a u _ h", "missing": "g", "options": ["g", "k", "c", "j"], "ar": "يضحك 😂"}, {"word": "plant", "display": "p l a _ t", "missing": "n", "options": ["n", "m", "r", "s"], "ar": "يزرع 🌱"}, {"word": "polite", "display": "p o l i _ e", "missing": "t", "options": ["t", "d", "k", "p"], "ar": "مؤدب 🙏"}]}, {"id": "unit4", "starNum": 5, "badge": "Unit 4", "titleEn": "Unit 4: After-School Fun", "titleAr": "الوحدة الرابعة: المتعة بعد المدرسة", "theme": {"primary": "#ea580c", "secondary": "#14b8a6", "bg": "#fff7ed", "border": "#fdba74", "dark": "#c2410c"}, "icon": "🎮", "objectives": ["التعرف على أنشطة ما بعد المدرسة والظروف (Adverbs) ونطقها الصحيح.", "استخدام الأفعال المنتظمة وغير المنتظمة في الماضي البسيط.", "الربط بين الجمل باستخدام أدوات الربط (and, but, because, so, when).", "تكوين الظروف بإضافة -ly و -ily."], "vocabGroups": [{"title": "أنشطة ما بعد المدرسة (After-School Activities)", "items": [{"en": "catch the ball", "ar": "يمسك الكرة", "emoji": "⚾"}, {"en": "dress up", "ar": "يتنكر / يرتدي زيًا", "emoji": "🦸"}, {"en": "go shopping", "ar": "يذهب للتسوق", "emoji": "🛍️"}, {"en": "hide", "ar": "يختبئ", "emoji": "🙈"}, {"en": "inside", "ar": "بالداخل", "emoji": "🏠"}, {"en": "outside", "ar": "بالخارج", "emoji": "🌳"}, {"en": "make a model", "ar": "يصنع مجسمًا", "emoji": "✈️"}, {"en": "play board games", "ar": "يلعب ألعابًا لوحية", "emoji": "🎲"}, {"en": "play video games", "ar": "يلعب ألعاب الفيديو", "emoji": "🎮"}, {"en": "take photos", "ar": "يلتقط صورًا", "emoji": "📸"}, {"en": "texting", "ar": "إرسال رسائل نصية", "emoji": "📱"}, {"en": "vlogging", "ar": "تصوير يوميات فيديو", "emoji": "🎥"}]}, {"title": "مراجعة الأنشطة (Review Activities)", "items": [{"en": "listen to music", "ar": "يستمع للموسيقى/الأناشيد", "emoji": "🎧"}, {"en": "play sports", "ar": "يمارس الرياضة", "emoji": "⚽"}, {"en": "play the piano", "ar": "يعزف على البيانو", "emoji": "🎹"}, {"en": "read books", "ar": "يقرأ الكتب", "emoji": "📚"}, {"en": "run in the park", "ar": "يركض في الحديقة", "emoji": "🏃"}, {"en": "see a movie", "ar": "يشاهد فيلمًا", "emoji": "🎬"}, {"en": "watch TV", "ar": "يشاهد التلفاز", "emoji": "📺"}, {"en": "write stories", "ar": "يكتب قصصًا", "emoji": "✍️"}]}, {"title": "الظروف (Adverbs)", "items": [{"en": "badly", "ar": "بشكل سيئ", "emoji": "👎"}, {"en": "carefully", "ar": "بحذر / بعناية", "emoji": "🧐"}, {"en": "happily", "ar": "بسعادة", "emoji": "😄"}, {"en": "loudly", "ar": "بصوت عالٍ", "emoji": "🔊"}, {"en": "luckily", "ar": "لحسن الحظ", "emoji": "🍀"}, {"en": "quickly", "ar": "بسرعة", "emoji": "⚡"}, {"en": "quietly", "ar": "بهدوء", "emoji": "🤫"}, {"en": "slowly", "ar": "ببطء", "emoji": "🐢"}]}], "listenRepeat": [{"en": "Did you go shopping? Yes, I went shopping with my sister.", "ar": "هل ذهبت للتسوق؟ نعم، ذهبت للتسوق مع أختي."}, {"en": "I didn't play football. I watched TV.", "ar": "لم ألعب كرة القدم. شاهدت التلفاز."}, {"en": "I went to the mall because I had to buy clothes.", "ar": "ذهبت للمول لأنني احتجت لشراء ملابس."}, {"en": "When I need help, I ask my mom.", "ar": "عندما أحتاج مساعدة، أسأل أمي."}], "grammar": [{"title": "1. الماضي البسيط: أفعال منتظمة وغير منتظمة (Simple Past)", "explain": "الفعل غير المنتظم يتغير شكله في الإثبات مثل <b>go → went</b> و <b>have → had</b> و <b>take → took</b>، لكنه يعود للمصدر بعد <b>Did / didn't</b>.", "headers": ["المضارع", "الماضي (إثبات)", "النفي"], "rows": [["go shopping", "went shopping", "didn't go shopping"], ["watch TV", "watched TV", "didn't watch TV"], ["play football", "played football", "didn't play football"], ["take photos", "took photos", "didn't take photos"]], "examples": [{"en": "Did you go shopping?", "ar": "هل ذهبت للتسوق؟"}, {"en": "Yes, I went shopping with my sister.", "ar": "نعم، ذهبت للتسوق مع أختي."}, {"en": "I didn't play football. I watched TV.", "ar": "لم ألعب كرة القدم. شاهدت التلفاز."}]}, {"title": "2. أدوات الربط (Conjunctions: and, but, because, so, when)", "explain": "نستخدم أدوات الربط لربط جملتين وتوضيح العلاقة بينهما (إضافة، تناقض، سبب، نتيجة، أو وقت).", "headers": ["أداة الربط", "الوظيفة", "مثال"], "rows": [["and (و)", "إضافة فكرتين متشابهتين", "I read books and write stories."], ["but (لكن)", "تناقض بين فكرتين", "I like sports, but I'm tired."], ["because (لأن)", "بيان السبب", "I went to the mall because I had to buy clothes."], ["so (لذلك)", "بيان النتيجة", "I want to learn to play the guitar, so I'm going to take lessons."], ["when (عندما)", "بيان الوقت", "When I need help, I ask my mom."]], "examples": [{"en": "I went to the mall because I had to buy clothes.", "ar": "ذهبت للمول لأنني احتجت لشراء ملابس."}, {"en": "I want to learn to play the guitar, so I'm going to take lessons.", "ar": "أريد تعلم العزف على الجيتار، لذلك سآخذ دروسًا."}, {"en": "When I need help, I ask my mom.", "ar": "عندما أحتاج مساعدة، أسأل أمي."}]}, {"title": "3. تكوين الظروف (Forming Adverbs: -ly / -ily)", "explain": "الظرف يصف <b>كيف</b> حدث الفعل. نضيف <b>-ly</b> لمعظم الصفات، وإذا انتهت الصفة بحرف <b>y</b> نحولها إلى <b>-ily</b>.", "headers": ["الصفة (Adjective)", "القاعدة", "الظرف (Adverb)"], "rows": [["quick / slow / loud / quiet / bad / careful", "+ ly", "quickly / slowly / loudly / quietly / badly / carefully"], ["happy / lucky", "حذف y + ily", "happily / luckily"]], "examples": [{"en": "Please speak quietly in the library.", "ar": "من فضلك تحدث بهدوء في المكتبة."}, {"en": "The children played happily outside.", "ar": "لعب الأطفال بسعادة في الخارج."}]}], "exercises": [{"type": "listen_choose", "prompt": "استمع واختر الظرف الصحيح:", "speak": "carefully", "options": ["carefully", "loudly", "slowly", "badly"], "answer": "carefully", "explain": "الكلمة المنطوقة هي carefully (بحذر / بعناية)."}, {"type": "fill", "prompt": "أكمل بأداة الربط المناسبة: I went to the mall ___ I had to buy clothes.", "options": ["but", "because", "so", "when"], "answer": "because", "explain": "نستخدم because لبيان السبب."}, {"type": "true_false", "prompt": "صح أم خطأ: The adverb of 'happy' is 'happily'.", "options": ["True (صح)", "False (خطأ)"], "answer": "True (صح)", "explain": "صحيح! نحول y إلى i ثم نضيف ly فتصبح happily."}, {"type": "listen_complete", "prompt": "استمع وأكمل الكلمة الناقصة: Yes, I ___ shopping with my sister.", "speak": "Yes, I went shopping with my sister.", "answer": "went", "hint": "الماضي من go", "explain": "الماضي من go هو went."}, {"type": "fill", "prompt": "من مراجعة الكتاب: I wanted to ride my bike, ___ it started to rain.", "options": ["and", "but", "because", "so"], "answer": "but", "explain": "نستخدم but للتعبير عن التناقض بين الجملتين."}, {"type": "fill", "prompt": "من مراجعة الكتاب: The opposite of 'inside' is ___.", "options": ["outside", "quietly", "slowly", "hide"], "answer": "outside", "explain": "عكس inside (بالداخل) هو outside (بالخارج)."}], "game": {"type": "match", "title": "لعبة التوصيل السريع (Adverbs & Activities Match)", "instruction": "صل كل كلمة إنجليزية بمعناها الصحيح!", "pairs": [{"en": "quietly", "ar": "بهدوء 🤫"}, {"en": "quickly", "ar": "بسرعة ⚡"}, {"en": "take photos", "ar": "يلتقط صورًا 📸"}, {"en": "make a model", "ar": "يصنع مجسمًا ✈️"}, {"en": "dress up", "ar": "يتنكر 🦸"}]}, "quiz": [{"qType": "mcq", "q": "Did you go shopping? — Yes, I ___ shopping.", "options": ["go", "goes", "went", "going"], "answer": "went", "explain": "الماضي غير المنتظم للفعل go هو went."}, {"qType": "mcq", "q": "I want to learn the guitar, ___ I'm going to take lessons.", "options": ["because", "so", "but", "when"], "answer": "so", "explain": "نستخدم so لبيان النتيجة."}, {"qType": "mcq", "q": "The turtle walks very ___.", "options": ["slow", "slowly", "slowily", "loudly"], "answer": "slowly", "explain": "نصف الفعل walks بالظرف slowly (ببطء)."}, {"qType": "listen", "q": "استمع واختر النشاط الصحيح:", "speak": "play board games", "options": ["play video games", "play board games", "play the piano", "play sports"], "answer": "play board games", "explain": "العبارة المنطوقة هي play board games."}, {"qType": "unscramble", "q": "رتب الكلمات لتكوين جملة صحيحة:", "words": ["need", "When", "help,", "I", "I", "ask", "my", "mom."], "answer": "When I need help, I ask my mom.", "explain": "الترتيب الصحيح: When I need help, I ask my mom."}, {"qType": "mcq", "q": "The opposite of 'loudly' is ___.", "options": ["quickly", "quietly", "badly", "happily"], "answer": "quietly", "explain": "عكس loudly (بصوت عالٍ) هو quietly (بهدوء)."}, {"qType": "mcq", "q": "What word do you use when you record yourself and upload the video to the internet?", "options": ["texting", "vlogging", "dress up", "hide"], "answer": "vlogging", "explain": "تصوير يوميات فيديو ورفعها على الإنترنت يُسمى vlogging."}, {"qType": "mcq", "q": "What is the past form of 'take'?", "options": ["taked", "took", "taken", "taking"], "answer": "took", "explain": "الفعل take غير منتظم وماضيه took."}, {"qType": "mcq", "q": "She smiled ___ when she won the prize.", "options": ["happy", "happily", "happyly", "loudly"], "answer": "happily", "explain": "الظرف من happy هو happily (نحول y إلى ily)."}, {"qType": "mcq", "q": "Max slept ten hours ___ he was tired.", "options": ["but", "because", "so", "when"], "answer": "because", "explain": "نستخدم because لبيان السبب (لأنه كان متعبًا)."}], "irregularVerbs": [{"base": "go", "past": "went", "ar": "يذهب / ذهب"}, {"base": "take", "past": "took", "ar": "يأخذ / أخذ"}, {"base": "catch", "past": "caught", "ar": "يمسك / أمسك"}, {"base": "hide", "past": "hid", "ar": "يختبئ / اختبأ"}, {"base": "make", "past": "made", "ar": "يصنع / صنع"}, {"base": "run", "past": "ran", "ar": "يركض / ركض"}, {"base": "write", "past": "wrote", "ar": "يكتب / كتب"}, {"base": "buy", "past": "bought", "ar": "يشتري / اشترى"}, {"base": "sleep", "past": "slept", "ar": "ينام / نام"}], "reading": {"title": "Dominoes & Piano – Page 54 (جزء من النص)", "text": "Jim: My favorite hobby is playing board games. I love dominoes. It's important to play carefully. — Emma: I love playing the piano. I practice at home every day. My brother plays his guitar loudly, so I ask him to play quietly.", "translation": "جيم: هوايتي المفضلة هي الألعاب اللوحية وأحب الدومينو، ومن المهم اللعب بحذر. — إيما: أحب العزف على البيانو وأتدرب في المنزل كل يوم. أخي يعزف الجيتار بصوت عالٍ، لذلك أطلب منه العزف بهدوء.", "questions": [{"q": "What is Jim's favorite hobby?", "options": ["Playing board games", "Playing the piano", "Swimming"], "answer": "Playing board games", "explain": "ورد في النص: My favorite hobby is playing board games."}, {"q": "Who practices the piano every day?", "options": ["Jim", "Emma", "The brother"], "answer": "Emma", "explain": "ورد في النص: Emma: I practice at home every day."}, {"q": "Emma asks her brother to play ___.", "options": ["loudly", "quietly", "badly"], "answer": "quietly", "explain": "ورد في النص: I ask him to play quietly."}]}, "spelling": [{"word": "hide", "display": "h i _ e", "missing": "d", "options": ["d", "t", "b", "k"], "ar": "يختبئ 🙈"}, {"word": "inside", "display": "i n _ i d e", "missing": "s", "options": ["s", "z", "c", "t"], "ar": "بالداخل 🏠"}, {"word": "quietly", "display": "q u i e t _ y", "missing": "l", "options": ["l", "r", "n", "t"], "ar": "بهدوء 🤫"}, {"word": "quickly", "display": "q u i _ k l y", "missing": "c", "options": ["c", "s", "k", "g"], "ar": "بسرعة ⚡"}, {"word": "vlogging", "display": "v l o g _ i n g", "missing": "g", "options": ["g", "j", "k", "d"], "ar": "تصوير يوميات فيديو 🎥"}]}], "finalExam": [{"unit": "Welcome", "qType": "mcq", "q": "We ___ surprised by the brilliant show yesterday.", "options": ["was", "were", "is", "am"], "answer": "were", "explain": "الضمير We يأخذ were في الزمن الماضي."}, {"unit": "Welcome", "qType": "mcq", "q": "What is the ordinal number for 20?", "options": ["twenty", "twentieth", "second", "twelfth"], "answer": "twentieth", "explain": "العدد الترتيبي لـ 20 هو twentieth (20th)."}, {"unit": "Unit 1", "qType": "mcq", "q": "___ jacket is this? — It's mine.", "options": ["Who", "Whose", "How", "What"], "answer": "Whose", "explain": "نسأل عن الملكية بـ Whose."}, {"unit": "Unit 1", "qType": "mcq", "q": "How often do you feed the cat? — I ___ forget to feed it.", "options": ["never", "hers", "were", "did"], "answer": "never", "explain": "المعنى الصحيح: لا أنسى أبدًا (never) إطعام القطة."}, {"unit": "Unit 2", "qType": "mcq", "q": "What are you doing right now? — I ___ the dishes.", "options": ["wash", "washes", "am washing", "washed"], "answer": "am washing", "explain": "right now تدل على المضارع المستمر (am washing)."}, {"unit": "Unit 2", "qType": "mcq", "q": "Can I ___ out the trash for you?", "options": ["take", "takes", "took", "taking"], "answer": "take", "explain": "بعد Can يأتي الفعل في المصدر (take)."}, {"unit": "Unit 3", "qType": "mcq", "q": "He ___ laugh at the joke yesterday.", "options": ["don't", "doesn't", "didn't", "wasn't"], "answer": "didn't", "explain": "لنفي الفعل في الماضي البسيط نستخدم didn't."}, {"unit": "Unit 3", "qType": "listen", "q": "استمع واختر الكلمة الصحيحة:", "speak": "invite", "options": ["invite", "need", "wait", "plant"], "answer": "invite", "explain": "الكلمة المنطوقة هي invite (يدعو)."}, {"unit": "Unit 4", "qType": "mcq", "q": "I stayed inside ___ it was raining.", "options": ["so", "because", "but", "and"], "answer": "because", "explain": "نستخدم because لبيان السبب."}, {"unit": "Unit 4", "qType": "unscramble", "q": "رتب الكلمات لتكوين جملة صحيحة:", "words": ["quietly", "read", "They", "books."], "answer": "They read books quietly.", "explain": "الترتيب الصحيح: They read books quietly."}, {"unit": "Welcome", "qType": "mcq", "q": "This is the ___ exciting story in the book!", "options": ["more", "most", "better", "er"], "answer": "most", "explain": "في التفضيل للصفة الطويلة نستخدم the most."}, {"unit": "Welcome", "qType": "listen", "q": "استمع واختر الكلمة الصحيحة:", "speak": "brilliant", "options": ["beautiful", "brilliant", "dangerous", "terrible"], "answer": "brilliant", "explain": "الكلمة المنطوقة هي brilliant (ذكي / بارع)."}, {"unit": "Unit 1", "qType": "mcq", "q": "What is the formal word for 'mommy'?", "options": ["aunt", "mother", "sister", "daughter"], "answer": "mother", "explain": "الكلمة الرسمية لـ mommy هي mother."}, {"unit": "Unit 1", "qType": "mcq", "q": "Whose hat is it? It's my aunt's. It's ___.", "options": ["his", "hers", "mine", "theirs"], "answer": "hers", "explain": "الضمير العائد على العمة (She) هو hers."}, {"unit": "Unit 2", "qType": "mcq", "q": "Look! Ali ___ the grass in the garden now.", "options": ["cuts", "cut", "is cutting", "cutting"], "answer": "is cutting", "explain": "Look و now تدلان على المضارع المستمر (is cutting)."}, {"unit": "Unit 2", "qType": "mcq", "q": "Germs and bacteria love ___ places.", "options": ["clean", "tidy", "dirty", "nice"], "answer": "dirty", "explain": "الجراثيم تحب الأماكن المتسخة (dirty)."}, {"unit": "Unit 3", "qType": "mcq", "q": "Did you go to school yesterday? — Yes, I ___.", "options": ["do", "did", "was", "went"], "answer": "did", "explain": "الإجابة القصيرة لسؤال Did هي Yes, I did."}, {"unit": "Unit 3", "qType": "mcq", "q": "What is the past form of 'stop'?", "options": ["stoped", "stopped", "stops", "stopping"], "answer": "stopped", "explain": "نضاعف الحرف الأخير p قبل ed فتصبح stopped."}, {"unit": "Unit 4", "qType": "mcq", "q": "I wanted to ride my bike, ___ it started to rain.", "options": ["and", "but", "because", "so"], "answer": "but", "explain": "نستخدم but للتعبير عن التناقض."}, {"unit": "Unit 4", "qType": "mcq", "q": "The opposite of 'inside' is ___.", "options": ["outside", "quietly", "quickly", "hide"], "answer": "outside", "explain": "عكس inside (بالداخل) هو outside (بالخارج)."}]};
+
+const STATE_KEY = 'topgoal1_review_state_v1';
+let state = {
+  studentName: '',
+  speechRate: 0.95,
+  view: 'welcome_screen', // welcome_screen | dashboard | unit:<id> | final_exam | certificate | answer_key
+  unitStep: 0, // 0:intro, 1:vocab, 2:repeat, 3:grammar, 4:exercises, 5:game, 6:quiz
+  stars: { welcome: false, unit1: false, unit2: false, unit3: false, unit4: false },
+  unitScores: {},
+  finalScore: null,
+  finalPassed: false,
+  survey: { q1: 0, q2: 0, q3: 0, note: '' }
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STATE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = Object.assign(state, parsed);
+      if (state.studentName && state.view === 'welcome_screen') state.view = 'dashboard';
+    }
+  } catch(e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+// Speech Synthesis (English US & Arabic)
+let availableVoices = [];
+function loadVoices() {
+  if ('speechSynthesis' in window) {
+    availableVoices = window.speechSynthesis.getVoices();
+  }
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakEn(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('المتصفح الحالي لا يدعم النطق الصوتي.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = state.speechRate;
+  const enVoice = availableVoices.find(v => v.lang === 'en-US') || availableVoices.find(v => v.lang.startsWith('en'));
+  if (enVoice) u.voice = enVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function speakAr(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA';
+  u.rate = 0.95;
+  const arVoice = availableVoices.find(v => v.lang.startsWith('ar'));
+  if (arVoice) u.voice = arVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function setSpeed(rate) {
+  state.speechRate = rate;
+  saveState();
+  document.getElementById('spd-normal').classList.toggle('active', rate >= 0.8);
+  document.getElementById('spd-slow').classList.toggle('active', rate < 0.8);
+}
+
+
+// Web Audio API Sound Effects (works offline on Android & PC)
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, duration, type = 'sine', startOffset = 0, vol = 0.16) {
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffset);
+    gain.gain.setValueAtTime(vol, ctx.currentTime + startOffset);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + startOffset);
+    osc.stop(ctx.currentTime + startOffset + duration);
+  } catch(e) {}
+}
+function playCorrectSfx() {
+  playTone(523.25, 0.12, 'triangle', 0, 0.18);
+  playTone(659.25, 0.18, 'triangle', 0.1, 0.18);
+}
+function playWrongSfx() {
+  playTone(240, 0.16, 'sawtooth', 0, 0.1);
+  playTone(190, 0.2, 'sawtooth', 0.14, 0.1);
+}
+function playStarSfx() {
+  playTone(523.25, 0.14, 'triangle', 0, 0.2);
+  playTone(659.25, 0.14, 'triangle', 0.12, 0.2);
+  playTone(783.99, 0.16, 'triangle', 0.24, 0.2);
+  playTone(1046.5, 0.35, 'triangle', 0.38, 0.22);
+}
+
+
+function getQrImageUrl(size = 120) {
+  const url = (window.location.href && window.location.href.startsWith('http'))
+    ? window.location.href
+    : 'https://prismatic-biscotti-f5c42b.netlify.app';
+  return 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&data=' + encodeURIComponent(url);
+}
+function getDisplayUrl() {
+  return (window.location.href && window.location.href.startsWith('http'))
+    ? window.location.href
+    : 'يظهر الرابط المباشر تلقائيًا بعد النشر على الإنترنت';
+}
+function setSurveyRating(key, val) {
+  if (!state.survey) state.survey = { q1: 0, q2: 0, q3: 0, note: '' };
+  state.survey[key] = val;
+  playCorrectSfx();
+  saveState();
+  render();
+}
+function saveSurveyNote(val) {
+  if (!state.survey) state.survey = { q1: 0, q2: 0, q3: 0, note: '' };
+  state.survey.note = val;
+  saveState();
+}
+function getSurveySummaryText() {
+  const s = state.survey || { q1: 0, q2: 0, q3: 0, note: '' };
+  if (!s.q1 && !s.q2 && !s.q3) return '';
+  const avg = (((s.q1 || 0) + (s.q2 || 0) + (s.q3 || 0)) / [s.q1, s.q2, s.q3].filter(Boolean).length).toFixed(1);
+  return `\n📊 استبيان قياس الرضا (الطالبة وولي الأمر): ${avg} / 5 ⭐` +
+         (s.q1 ? ` (فهم الدروس: ${s.q1}/5)` : '') +
+         (s.q2 ? ` (متعة الألعاب والصوت: ${s.q2}/5)` : '') +
+         (s.q3 ? ` (تقييم ولي الأمر: ${s.q3}/5)` : '') +
+         (s.note && s.note.trim() ? `\n💬 ملاحظة: ${s.note.trim()}` : '');
+}
+
+// Share / Send Result to Teacher
+function buildResultMessage() {
+  const starsCount = earnedStarsCount();
+  const unitLines = REVIEW_DATA.units.map(u => {
+    const sc = state.unitScores[u.id];
+    return `• ${u.badge}: ${state.stars[u.id] ? '⭐' : '⬜'} ${sc !== undefined ? '(' + sc + '%)' : '(لم يُختبر)'}`;
+  }).join('\n');
+  const finalTxt = state.finalScore !== null ? `${state.finalScore}%` : 'لم يُختبر بعد';
+  return `🌟 نتيجة مراجعة TOP GOAL 1 (طالبات الصف الرابع الابتدائي)\n` +
+         `👤 الاسم: ${state.studentName}\n` +
+         `⭐ النجوم المكتسبة: ${starsCount} / 5\n` +
+         `${unitLines}\n` +
+         `📝 الاختبار النهائي الشامل: ${finalTxt}` + getSurveySummaryText() + `\n` +
+         `🏫 مدرسة المعالي للطفولة المبكرة بالدغارير — المعلمة: فاطمة أحمد علي دغريري`;
+}
+function sendResultWhatsApp() {
+  const msg = encodeURIComponent(buildResultMessage());
+  window.open('https://wa.me/?text=' + msg, '_blank');
+}
+function copyResultText() {
+  const msg = buildResultMessage();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(() => {
+      playCorrectSfx();
+      alert('✅ تم نسخ النتيجة بنجاح! يمكنكِ لصقها وإرسالها للمعلمة الآن.');
+    }).catch(() => prompt('انسخ النتيجة من هنا:', msg));
+  } else {
+    prompt('انسخ النتيجة من هنا:', msg);
+  }
+}
+
+function launchConfetti() {
+  const box = document.getElementById('confetti-box');
+  const colors = ['#facc15', '#ec4899', '#2563eb', '#16a34a', '#9333ea', '#f97316'];
+  for (let i = 0; i < 48; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDelay = (Math.random() * 0.6) + 's';
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+}
+
+function earnedStarsCount() {
+  return Object.values(state.stars).filter(Boolean).length;
+}
+
+
+function resetAllProgress() {
+  const confirmed = confirm('هل أنتِ متأكدة من بدء جلسة لطالبة جديدة؟\nسيتم مسح الاسم والنجوم والدرجات الحالية والعودة لصفحة البداية.');
+  if (!confirmed) return;
+  try { localStorage.removeItem(STATE_KEY); } catch(e) {}
+  state = {
+    studentName: '',
+    speechRate: 0.95,
+    view: 'welcome_screen',
+    unitStep: 0,
+    stars: { welcome: false, unit1: false, unit2: false, unit3: false, unit4: false },
+    unitScores: {},
+    finalScore: null,
+    finalPassed: false,
+    survey: { q1: 0, q2: 0, q3: 0, note: '' }
+  };
+  currentUnitId = null;
+  exAnswers = {};
+  readingAnswers = {};
+  showReadingTr = false;
+  vocabMode = 'grid';
+  fcIndex = 0;
+  fcFlipped = false;
+  spellAnswers = {};
+  quizAnswers = {};
+  quizSubmitted = false;
+  finalAnswers = {};
+  finalSubmitted = false;
+  initGameState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function clearQuizAnswers(prefix) {
+  if (prefix === 'unit') {
+    quizAnswers = {};
+    quizSubmitted = false;
+  } else {
+    finalAnswers = {};
+    finalSubmitted = false;
+  }
+  render();
+}
+
+function clearUnscrambleWord(prefix, idx) {
+  const obj = prefix === 'unit' ? quizAnswers : finalAnswers;
+  obj[idx] = [];
+  render();
+}
+
+function editStudentName() {
+  const n = prompt('أدخل اسم الطالب أو الطالبة:', state.studentName);
+  if (n && n.trim()) {
+    state.studentName = n.trim();
+    saveState();
+    render();
+  }
+}
+
+function goView(view, step = 0) {
+  state.view = view;
+  state.unitStep = step;
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderHeaderAndNav() {
+  const showChrome = state.view !== 'welcome_screen';
+  document.getElementById('top-bar').style.display = showChrome ? 'flex' : 'none';
+  document.getElementById('nav-tabs').style.display = showChrome ? 'flex' : 'none';
+  if (!showChrome) return;
+
+  document.getElementById('hdr-name').textContent = state.studentName;
+  setSpeed(state.speechRate);
+
+  const starsHtml = REVIEW_DATA.units.map(u =>
+    `<span class="${state.stars[u.id] ? 'star-on' : 'star-off'}" title="${u.badge}">⭐</span>`
+  ).join('');
+  document.getElementById('hdr-stars').innerHTML = starsHtml;
+
+  const tabs = [
+    { id: 'dashboard', label: '🏠 لوحة الإنجاز' },
+    ...REVIEW_DATA.units.map(u => ({ id: 'unit:' + u.id, label: `${u.icon} ${u.badge} ${state.stars[u.id] ? '⭐' : ''}` })),
+    { id: 'quick_summary', label: '⚡ ملخص ليلة الاختبار' },
+    { id: 'final_exam', label: '📝 الاختبار النهائي' },
+    { id: 'certificate', label: '🏆 الشهادة' },
+    { id: 'impact_report', label: '📊 تقرير الأثر والاستبيان' },
+    { id: 'evidence_card', label: '📄 بطاقة التوثيق والشواهد' },
+    { id: 'answer_key', label: '🔑 نموذج الإجابة' }
+  ];
+  document.getElementById('nav-tabs').innerHTML = tabs.map(t =>
+    `<button class="nav-btn ${state.view === t.id ? 'active' : ''}" onclick="goView('${t.id}')">${t.label}</button>`
+  ).join('');
+}
+
+function renderWelcomeScreen() {
+  return `
+    <div class="welcome-hero">
+      <div class="welcome-banner">
+        <div class="welcome-badge-row">
+          <span>✨</span>
+          <span>رحلة التعلم التفاعلي لطالبات الصف الرابع الابتدائي</span>
+          <span>✨</span>
+        </div>
+        <div style="font-size:50px;margin:4px 0 6px;">🌟 📘 🎧 🏆</div>
+        <h2 class="en welcome-title-en">Welcome to English Review!</h2>
+        <p style="font-size:16.5px;font-weight:800;color:#475569;margin:6px 0 0;">
+          مراجعة تفاعلية شاملة وممتعة لكتاب <span class="en" style="color:#2563eb;">Top Goal 1 (Welcome + Units 1–4)</span>
+        </p>
+      </div>
+
+      <div class="welcome-body">
+        <label for="stu-name-input" style="display:block;font-weight:800;font-size:16.5px;color:#0f172a;margin-bottom:4px;">
+          🌸 اكتبي اسمكِ الثلاثي لتبدئي رحلة جمع النجوم الخمس:
+        </label>
+        <input id="stu-name-input" class="name-input" type="text" placeholder="مثال: سارة محمد الدغريري" value="${state.studentName}">
+        <div style="margin-top:10px;">
+          <button class="btn start-btn-joy" onclick="startReview()">
+            🚀 ابدئي المراجعة <span class="en">Start Review</span>
+          </button>
+        </div>
+
+        <div class="feature-chips">
+          <div class="feature-chip">🔊 نطق إنجليزي عادي وبطيء</div>
+          <div class="feature-chip">🃏 بطاقات مراجعة وألعاب</div>
+          <div class="feature-chip">⭐ 5 نجوم ذهبية تحفيزية</div>
+          <div class="feature-chip">🏆 شهادة إنجاز باسمكِ</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function startReview() {
+  const val = document.getElementById('stu-name-input').value.trim();
+  if (!val) {
+    alert('من فضلك أدخل اسم الطالب أو الطالبة أولاً 🌟');
+    return;
+  }
+  state.studentName = val;
+  state.view = 'dashboard';
+  saveState();
+  speakEn('Welcome to English Review! Let us start!');
+  render();
+}
+
+function renderDashboard() {
+  const count = earnedStarsCount();
+  const pct = Math.round(((count + (state.finalPassed ? 1 : 0)) / 6) * 100);
+
+  const cards = REVIEW_DATA.units.map((u, idx) => {
+    const hasStar = state.stars[u.id];
+    const score = state.unitScores[u.id];
+    const grad = `linear-gradient(135deg, ${u.theme.primary}, ${u.theme.secondary})`;
+    return `
+      <div class="unit-card-modern" style="border-color:${u.theme.border};">
+        <div class="unit-card-top" style="background:${grad};">
+          <div class="unit-icon-bubble">${u.icon}</div>
+          <div class="unit-star-badge">
+            <span class="${hasStar ? 'star-on' : 'star-off'}">⭐</span>
+            <span>${hasStar ? 'مكتملة' : 'المرحلة ' + (idx + 1)}</span>
+          </div>
+        </div>
+        <div class="unit-card-body">
+          <div>
+            <h3 class="en" style="margin:0 0 4px;font-size:20px;color:${u.theme.dark};">${u.titleEn}</h3>
+            <div style="font-weight:800;font-size:14.5px;color:#334155;">${u.titleAr}</div>
+            <div class="unit-status-pill" style="background:${u.theme.bg};color:${u.theme.dark};border:1.5px solid ${u.theme.border};">
+              ${hasStar ? '✅ حصلتِ على النجمة (' + (score ?? 100) + '%)' : (score !== undefined ? 'أعلى درجة: ' + score + '% (المطلوب 80%)' : '🎯 جاهزة للبدء')}
+            </div>
+          </div>
+          <button class="btn" style="width:100%;background:${u.theme.primary};color:#fff;border-radius:14px;" onclick="goView('unit:${u.id}', 0)">
+            ${hasStar ? '🔄 مراجعة الوحدة' : '🚀 ابدئي الوحدة'} ⬅️
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="dash-hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <div style="font-size:13px;font-weight:800;color:#fce7f3;">لوحة الإنجاز والوحدات الدراسية</div>
+          <h2 style="margin:2px 0 0;font-size:24px;color:#fff;">مرحبًا بكِ يا ${state.studentName}! 🌸</h2>
+        </div>
+        <button class="speak-ar-btn" onclick="speakAr('مرحبًا بك في صفحة الوحدات. اختاري أي وحدة لتبدئي المراجعة وتجمعي النجوم الخمس الذهبية.')">🔊 استمعي للتعليمات</button>
+      </div>
+
+      <div class="dash-stats">
+        <div class="dash-stat-box">
+          <div class="dash-stat-val">${count} / 5 ⭐</div>
+          <div class="dash-stat-lbl">النجوم المكتسبة</div>
+        </div>
+        <div class="dash-stat-box">
+          <div class="dash-stat-val">${5 - count}</div>
+          <div class="dash-stat-lbl">النجوم المتبقية</div>
+        </div>
+        <div class="dash-stat-box">
+          <div class="dash-stat-val">${pct}%</div>
+          <div class="dash-stat-lbl">نسبة الإنجاز الكلية</div>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" style="width:${Math.max(pct, 10)}%;">${pct}%</div></div>
+    </div>
+
+    <div class="units-grid">
+      ${cards}
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#ffffff,#f8fafc);border-color:#cbd5e1;text-align:center;">
+      <h3 style="margin:0 0 6px;color:#1e293b;">🏆 المرحلة النهائية وإصدار الشهادة</h3>
+      <p style="margin:0 0 16px;font-weight:700;font-size:14.5px;color:#475569;">
+        بعد جمع النجوم الخمس من الوحدات، اجتازي الاختبار النهائي الشامل بنسبة 80% فأكثر لإصدار شهادة التفوق باسمكِ!
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+        <button class="btn btn-primary" onclick="goView('final_exam')">📝 الاختبار النهائي الشامل</button>
+        <button class="btn btn-warning" onclick="goView('certificate')">🏆 شهادة الإنجاز</button>
+        <button class="btn btn-success" onclick="sendResultWhatsApp()">📲 إرسال النتيجة للمعلمة (واتساب)</button>
+        <button class="btn btn-outline" onclick="copyResultText()">📋 نسخ النتيجة</button>
+        <button class="btn btn-outline" onclick="window.print()">🖨️ طباعة</button>
+        <button class="btn btn-outline" style="color:#b45309;border-color:#fcd34d;background:#fffbeb;" onclick="resetAllProgress()">👩‍🎓 بدء جلسة لطالبة جديدة</button>
+      </div>
+    </div>
+  `;
+}
+
+// Unit Rendering
+let currentUnitId = null;
+let exAnswers = {};
+let readingAnswers = {};
+let showReadingTr = false;
+let vocabMode = 'grid';
+let fcIndex = 0;
+let fcFlipped = false;
+let spellAnswers = {};
+let quizAnswers = {};
+let quizSubmitted = false;
+
+function renderUnit(unitId) {
+  const u = REVIEW_DATA.units.find(x => x.id === unitId);
+  if (currentUnitId !== unitId) {
+    currentUnitId = unitId;
+    exAnswers = {};
+    readingAnswers = {};
+    showReadingTr = false;
+    vocabMode = 'grid';
+    fcIndex = 0;
+    fcFlipped = false;
+    spellAnswers = {};
+    quizAnswers = {};
+    quizSubmitted = false;
+  }
+  const steps = [
+    '1. الافتتاحية',
+    '2. المفردات والبطاقات',
+    '3. استمع وكرر',
+    '4. القواعد والأفعال',
+    '5. القراءة والفهم',
+    '6. الإملاء التفاعلي',
+    '7. تدريبات متنوعة',
+    '8. لعبة الوحدة',
+    '9. اختبار الوحدة والنجمة'
+  ];
+  const stepNav = steps.map((label, idx) =>
+    `<button class="step-pill ${state.unitStep === idx ? 'active' : ''}"
+      style="${state.unitStep === idx ? 'background:' + u.theme.primary + ';border-color:' + u.theme.primary : ''}"
+      onclick="setUnitStep(${idx})">${label}</button>`
+  ).join('');
+
+  let bodyHtml = '';
+  if (state.unitStep === 0) {
+    bodyHtml = `
+      <div class="card" style="background:${u.theme.bg};border-color:${u.theme.border};text-align:center;">
+        <div style="font-size:64px;">${u.icon}</div>
+        <h2 class="en" style="font-size:28px;color:${u.theme.dark};margin:6px 0;">${u.titleEn}</h2>
+        <h3 style="margin:0 0 14px;color:#334155;">${u.titleAr}</h3>
+        <button class="speak-btn" style="width:46px;height:46px;font-size:20px;" onclick="speakEn('${u.titleEn.replace(/'/g,"\\'")}')" title="استمع لعنوان الوحدة">🔊</button>
+        <div style="text-align:right;background:#fff;border-radius:14px;padding:16px;margin-top:16px;border:2px solid ${u.theme.border};">
+          <h4 style="margin:0 0 10px;color:${u.theme.dark};">🎯 أهداف التعلم في هذه الوحدة:</h4>
+          <ul style="margin:0;padding-right:20px;line-height:1.9;font-weight:700;">
+            ${u.objectives.map(o => `<li>${o}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+  } else if (state.unitStep === 1) {
+    const allVocab = u.vocabGroups.flatMap(g => g.items);
+    const curCard = allVocab[fcIndex % allVocab.length];
+    const curSp = (curCard.speak || curCard.en).replace(/'/g, "\\'");
+    bodyHtml = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h3 style="margin:0;color:${u.theme.dark};">🔊 المفردات المصورة وبطاقات المراجعة السريعة</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm ${vocabMode === 'grid' ? 'btn-primary' : 'btn-outline'}" onclick="vocabMode='grid';render();">📋 عرض القائمة</button>
+            <button class="btn btn-sm ${vocabMode === 'flashcards' ? 'btn-warning' : 'btn-outline'}" onclick="vocabMode='flashcards';fcFlipped=false;render();">🃏 بطاقات المراجعة (Flashcards)</button>
+            <button class="speak-ar-btn" onclick="speakAr('اضغط على السماعة لسماع النطق، أو اختر بطاقات المراجعة السريعة واقلب البطاقة لاختبار حفظك.')">🔊 تعليمات</button>
+          </div>
+        </div>
+        ${vocabMode === 'flashcards' ? `
+          <div style="text-align:center;padding:8px 0;">
+            <div style="font-weight:800;color:#475569;font-size:14px;">بطاقة ${(fcIndex % allVocab.length) + 1} من ${allVocab.length} — اضغط على البطاقة لقلبها!</div>
+            <div class="fc-wrap ${fcFlipped ? 'flipped' : ''}" onclick="fcFlipped=!fcFlipped;render();">
+              <div class="fc-inner">
+                <div class="fc-face fc-front">
+                  <div class="en" style="font-size:30px;font-weight:800;color:#0f172a;margin-bottom:12px;">${curCard.en}</div>
+                  <button class="speak-btn" style="width:46px;height:46px;font-size:20px;" onclick="event.stopPropagation();speakEn('${curSp}')">🔊</button>
+                  <div style="margin-top:14px;font-size:12.5px;color:#64748b;font-weight:700;">👆 اضغط لرؤية المعنى</div>
+                </div>
+                <div class="fc-face fc-back">
+                  <div style="font-size:48px;margin-bottom:6px;">${curCard.emoji}</div>
+                  <div style="font-size:24px;font-weight:900;color:#166534;">${curCard.ar}</div>
+                  <div class="en" style="font-size:16px;color:#475569;margin-top:6px;">${curCard.en}</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:12px;margin-top:10px;">
+              <button class="btn btn-outline btn-sm" onclick="fcIndex=(fcIndex-1+${allVocab.length})%${allVocab.length};fcFlipped=false;render();">➡️ السابقة</button>
+              <button class="btn btn-primary btn-sm" onclick="fcIndex=(fcIndex+1)%${allVocab.length};fcFlipped=false;render();">التالية ⬅️</button>
+            </div>
+          </div>
+        ` : `
+        ${u.vocabGroups.map(g => `
+          <h4 style="margin:18px 0 8px;padding:8px 12px;background:${u.theme.bg};border-right:5px solid ${u.theme.primary};border-radius:8px;">${g.title}</h4>
+          <div class="vocab-grid">
+            ${g.items.map(v => {
+              const sp = (v.speak || v.en).replace(/'/g, "\\'");
+              return `
+                <div class="vocab-card" style="border-color:${u.theme.border};">
+                  <div class="vocab-emoji">${v.emoji}</div>
+                  <div class="vocab-en en">${v.en}</div>
+                  <div class="vocab-ar">${v.ar}</div>
+                  <button class="speak-btn" onclick="speakEn('${sp}')" title="استمع للنطق">🔊</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `).join('')}`}
+      </div>
+    `;
+  } else if (state.unitStep === 2) {
+    bodyHtml = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;color:${u.theme.dark};">🎙️ نشاط: استمع وكرر (<span class="en">Listen and Repeat</span>)</h3>
+          <button class="speak-ar-btn" onclick="speakAr('اضغط على السماعة، استمع للجملة جيدًا، ثم كررها بصوت واضح.')">🔊 تعليمات صوتية</button>
+        </div>
+        <p style="font-weight:700;color:#475569;">اضغط على السماعة بجانب كل جملة وكررها بصوت عالٍ (يمكنك اختيار النطق البطيء من الأعلى):</p>
+        ${u.listenRepeat.map((s, i) => `
+          <div class="example-row">
+            <div>
+              <div class="en" style="font-size:18px;font-weight:700;color:#0f172a;">${i+1}. ${s.en}</div>
+              <div style="font-size:14px;font-weight:700;color:#475569;margin-top:3px;">${s.ar}</div>
+            </div>
+            <button class="speak-btn" onclick="speakEn('${s.en.replace(/'/g,"\\'")}')">🔊</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (state.unitStep === 3) {
+    const irregHtml = u.irregularVerbs ? `
+      <div class="card" style="border-color:${u.theme.border};background:#fffbeb;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h3 style="margin:0;color:#b45309;">🔊 جدول الأفعال غير المنتظمة الصوتي (Irregular Verbs)</h3>
+          <button class="speak-ar-btn" onclick="speakAr('اضغط على السماعة بجانب كل فعل لتستمع إلى نطقه في المضارع والماضي.')">🔊 تعليمات صوتية</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="g-table">
+            <thead><tr><th>المضارع (Present)</th><th>الماضي (Past)</th><th>المعنى</th><th>نطق</th></tr></thead>
+            <tbody>
+              ${u.irregularVerbs.map(iv => {
+                const sp = (iv.speak || (iv.base + ', ' + iv.past)).replace(/'/g, "\\'");
+                return `<tr>
+                  <td class="en" style="font-size:16px;color:#1d4ed8;">${iv.base}</td>
+                  <td class="en" style="font-size:16px;color:#15803d;">${iv.past}</td>
+                  <td>${iv.ar}</td>
+                  <td><button class="speak-btn" onclick="speakEn('${sp}')">🔊</button></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : '';
+    bodyHtml = u.grammar.map(g => `
+      <div class="card" style="border-color:${u.theme.border};">
+        <h3 style="margin:0 0 10px;color:${u.theme.dark};">📘 ${g.title}</h3>
+        <div style="background:${u.theme.bg};padding:12px 14px;border-radius:12px;font-weight:700;line-height:1.8;margin-bottom:12px;">
+          ${g.explain}
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="g-table">
+            <thead><tr>${g.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${g.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <h4 style="margin:14px 0 6px;color:#334155;">💡 أمثلة مترجمة مع النطق:</h4>
+        ${g.examples.map(ex => `
+          <div class="example-row">
+            <div>
+              <div class="en" style="font-size:16.5px;font-weight:700;">${ex.en}</div>
+              <div style="font-size:13.5px;color:#475569;font-weight:700;">${ex.ar}</div>
+            </div>
+            <button class="speak-btn" onclick="speakEn('${ex.en.replace(/'/g,"\\'")}')">🔊</button>
+          </div>
+        `).join('')}
+      </div>
+    `).join('') + irregHtml;
+  } else if (state.unitStep === 4) {
+    bodyHtml = renderReading(u);
+  } else if (state.unitStep === 5) {
+    bodyHtml = renderSpelling(u);
+  } else if (state.unitStep === 6) {
+    bodyHtml = renderExercises(u);
+  } else if (state.unitStep === 7) {
+    bodyHtml = renderGame(u);
+  } else if (state.unitStep === 8) {
+    bodyHtml = renderUnitQuiz(u);
+  }
+
+  const navFooter = `
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;" class="no-print">
+      <button class="btn btn-outline" ${state.unitStep === 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="setUnitStep(${state.unitStep - 1})">➡️ الخطوة السابقة</button>
+      ${state.unitStep < 8
+        ? `<button class="btn" style="background:${u.theme.primary};color:#fff;" onclick="setUnitStep(${state.unitStep + 1})">الخطوة التالية ⬅️</button>`
+        : `<button class="btn btn-success" onclick="goView('dashboard')">🏠 العودة للوحة الإنجاز</button>`
+      }
+    </div>
+  `;
+
+  return `
+    <div class="step-bar no-print">${stepNav}</div>
+    ${bodyHtml}
+    ${navFooter}
+  `;
+}
+
+function setUnitStep(idx) {
+  if (idx < 0 || idx > 8) return;
+  state.unitStep = idx;
+  initGameState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+// Step 4: Reading Comprehension
+function renderReading(u) {
+  const rd = u.reading;
+  const spText = rd.text.replace(/'/g, "\\'");
+  return `
+    <div class="card" style="border-color:${u.theme.border};">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h3 style="margin:0;color:${u.theme.dark};">📖 نص القراءة والفهم (Reading Comprehension)</h3>
+        <button class="speak-ar-btn" onclick="speakAr('استمع إلى النص الإنجليزي واقرأه جيدًا، ثم أجب عن أسئلة الفهم بالأسفل.')">🔊 تعليمات صوتية</button>
+      </div>
+      <div style="background:${u.theme.bg};border:2px solid ${u.theme.border};border-radius:16px;padding:18px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+          <h4 class="en" style="margin:0;font-size:20px;color:${u.theme.dark};">${rd.title}</h4>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-sm" style="background:${u.theme.primary};color:#fff;" onclick="speakEn('${spText}')">🔊 استمع للنص كاملًا</button>
+            <button class="btn btn-sm btn-outline" onclick="showReadingTr=!showReadingTr;render();">${showReadingTr ? 'إخفاء الترجمة' : '🌐 عرض الترجمة'}</button>
+          </div>
+        </div>
+        <p class="en" style="font-size:17.5px;line-height:1.9;color:#0f172a;margin:0;font-weight:600;">${rd.text}</p>
+        ${showReadingTr ? `<p style="margin:12px 0 0;padding-top:10px;border-top:2px dashed ${u.theme.border};font-size:14.5px;line-height:1.8;font-weight:700;color:#334155;">${rd.translation}</p>` : ''}
+      </div>
+      <h4 style="margin:0 0 10px;color:#1e293b;">❓ أسئلة الفهم (Answer the questions):</h4>
+      ${rd.questions.map((q, i) => {
+        const ans = readingAnswers[i];
+        return `
+          <div class="q-box">
+            <div class="en" style="font-weight:700;font-size:16px;">${i+1}. ${q.q}</div>
+            <div class="opt-grid">
+              ${q.options.map(opt => {
+                let cls = 'opt-btn en';
+                if (ans) {
+                  if (opt === q.answer) cls += ' correct';
+                  else if (opt === ans.val) cls += ' wrong';
+                }
+                return `<button class="${cls}" onclick="answerReading('${u.id}', ${i}, '${opt.replace(/'/g,"\\'")}')">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${ans ? `<div class="feedback ${ans.ok ? 'ok' : 'err'}">${ans.ok ? '🌟 Excellent! أحسنت! ' : '💡 الصحيح: ' + q.answer + ' — '}${q.explain}</div>` : ''}
+          </div>
+        `;
+      }).join('')}
+      <button class="btn btn-outline btn-sm" onclick="readingAnswers={};render();">🔄 مسح وإعادة حل أسئلة القراءة</button>
+    </div>
+  `;
+}
+
+function answerReading(unitId, idx, val) {
+  const u = REVIEW_DATA.units.find(x => x.id === unitId);
+  const q = u.reading.questions[idx];
+  const ok = val === q.answer; readingAnswers[idx] = { val, ok }; if (ok) playCorrectSfx(); else playWrongSfx();
+  render();
+}
+
+
+// Step 5: Spelling Practice
+function renderSpelling(u) {
+  return `
+    <div class="card" style="border-color:${u.theme.border};">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h3 style="margin:0;color:${u.theme.dark};">✏️ نشاط الإملاء التفاعلي (Spelling Practice)</h3>
+        <button class="speak-ar-btn" onclick="speakAr('اضغط على السماعة لتسمع الكلمة، ثم اختر الحرف الناقص الصحيح.')">🔊 تعليمات صوتية</button>
+      </div>
+      <p style="font-weight:700;color:#475569;">استمع إلى الكلمة ثم اختر الحرف الناقص لإكمالها بشكل صحيح:</p>
+      ${u.spelling.map((sp, i) => {
+        const ans = spellAnswers[i];
+        return `
+          <div class="q-box" style="text-align:center;">
+            <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;">
+              <button class="speak-btn" onclick="speakEn('${sp.word}')">🔊</button>
+              <span style="font-weight:800;font-size:16px;color:#334155;">${sp.ar}</span>
+            </div>
+            <div class="spell-word en">${ans && ans.ok ? sp.word : sp.display}</div>
+            <div class="opt-grid" style="max-width:420px;margin:10px auto 0;">
+              ${sp.options.map(opt => {
+                let cls = 'opt-btn en';
+                if (ans) {
+                  if (opt === sp.missing) cls += ' correct';
+                  else if (opt === ans.val) cls += ' wrong';
+                }
+                return `<button class="${cls}" style="font-size:20px;" onclick="answerSpelling('${u.id}', ${i}, '${opt}')">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${ans ? `<div class="feedback ${ans.ok ? 'ok' : 'err'}">${ans.ok ? '🌟 Excellent! الإملاء صحيح: ' + sp.word : '💡 الحرف الصحيح هو (' + sp.missing + ') ← ' + sp.word}</div>` : ''}
+          </div>
+        `;
+      }).join('')}
+      <button class="btn btn-outline btn-sm" onclick="spellAnswers={};render();">🔄 إعادة نشاط الإملاء</button>
+    </div>
+  `;
+}
+
+function answerSpelling(unitId, idx, val) {
+  const u = REVIEW_DATA.units.find(x => x.id === unitId);
+  const sp = u.spelling[idx];
+  const ok = val === sp.missing;
+  spellAnswers[idx] = { val, ok };
+  if (ok) { playCorrectSfx(); speakEn(sp.word); } else playWrongSfx();
+  render();
+}
+
+// Quick Summary Page (ملخص ليلة الاختبار)
+function renderQuickSummary() {
+  return `
+    <div class="card watermark-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;color:#b45309;">⚡ ورقة ملخص ليلة الاختبار (Quick Summary)</h2>
+          <p style="margin:4px 0 0;font-weight:700;color:#475569;">ملخص مركز لجميع قواعد Welcome والوحدات الأربع في صفحة واحدة جاهزة للطباعة</p>
+        </div>
+        <button class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ طباعة الملخص</button>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-box" style="background:#fdf2f8;border-color:#f9a8d4;">
+          <h4 class="en" style="margin:0 0 6px;color:#be185d;">🌟 Welcome!</h4>
+          <b>1. الماضي من be:</b><br>
+          I / He / She / It → <b>was / wasn't</b><br>
+          You / We / They → <b>were / weren't</b><br>
+          <b>2. المقارنة والتفضيل:</b><br>
+          قصيرة: <b>-er than</b> / <b>the -est</b><br>
+          طويلة: <b>more ... than</b> / <b>the most ...</b><br>
+          <b>3. الأعداد الترتيبية:</b> 1st first, 2nd second, 3rd third, 5th fifth, 12th twelfth, 20th twentieth.
+        </div>
+        <div class="summary-box" style="background:#eff6ff;border-color:#93c5fd;">
+          <h4 class="en" style="margin:0 0 6px;color:#1d4ed8;">👨‍👩‍👧‍👦 Unit 1: Family Events</h4>
+          <b>1. السؤال بـ How often وظروف التكرار:</b><br>
+          always (100%) ← usually ← often ← sometimes ← rarely ← never (0%)<br>
+          <b>2. ضمائر الملكية مع Whose (بدون اسم بعدها):</b><br>
+          I→<b>mine</b> | You→<b>yours</b> | He→<b>his</b> | She→<b>hers</b> | We→<b>ours</b> | They→<b>theirs</b><br>
+          <b>3. رسمي / غير رسمي:</b> daddy→father, mommy→mother, granny→grandmother.
+        </div>
+        <div class="summary-box" style="background:#f0fdf4;border-color:#86efac;">
+          <h4 class="en" style="margin:0 0 6px;color:#15803d;">🧹 Unit 2: Chores</h4>
+          <b>1. المضارع البسيط vs المستمر:</b><br>
+          روتين (always / every day): <b>I read</b><br>
+          يحدث الآن (now / Look!): <b>I am reading</b><br>
+          <b>2. الطلب والعرض بـ Can:</b><br>
+          طلب (Request): <b>Can you ... for me?</b><br>
+          عرض (Offer): <b>Can I ... for you?</b><br>
+          <b>3. كلمة leaves:</b> أوراق شجر (اسم) / يغادر (فعل).
+        </div>
+        <div class="summary-box" style="background:#faf5ff;border-color:#d8b4fe;">
+          <h4 class="en" style="margin:0 0 6px;color:#7e22ce;">📖 Unit 3: Stories</h4>
+          <b>1. الماضي البسيط (Simple Past):</b><br>
+          إثبات: <b>+ed</b> (jumped) | <b>+d</b> (invited) | <b>y→ied</b> (carried) | مضاعفة (stopped, planned, dropped)<br>
+          نفي: <b>didn't + فعل مصدر</b> (didn't laugh)<br>
+          <b>2. السؤال والإجابة:</b><br>
+          <b>Did + فاعل + مصدر؟</b> → Yes, I did / No, I didn't.
+        </div>
+        <div class="summary-box" style="background:#fff7ed;border-color:#fdba74;grid-column:1 / -1;">
+          <h4 class="en" style="margin:0 0 6px;color:#c2410c;">🎮 Unit 4: After-School Fun</h4>
+          <b>1. أفعال غير منتظمة مهمة:</b> go→<b>went</b> | take→<b>took</b> | catch→<b>caught</b> | hide→<b>hid</b> | make→<b>made</b> | run→<b>ran</b> | write→<b>wrote</b> | buy→<b>bought</b> | sleep→<b>slept</b>.<br>
+          <b>2. أدوات الربط (Conjunctions):</b> <b>and</b> (و) | <b>but</b> (لكن/تناقض) | <b>because</b> (لأن/سبب) | <b>so</b> (لذلك/نتيجة) | <b>when</b> (عندما/وقت).<br>
+          <b>3. تكوين الظروف (Adverbs):</b> نضيف <b>-ly</b> (quickly, quietly, slowly, loudly, carefully, badly) أو نحول y إلى <b>-ily</b> (happily, luckily).
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Step 6: Exercises
+function renderExercises(u) {
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h3 style="margin:0;color:${u.theme.dark};">✍️ تدريبات تفاعلية متنوعة</h3>
+        <button class="speak-ar-btn" onclick="speakAr('أجب عن التدريبات التالية لتتأكد من فهمك للوحدة قبل الاختبار.')">🔊 تعليمات صوتية</button>
+      </div>
+      ${u.exercises.map((ex, i) => {
+        const ans = exAnswers[i];
+        let inner = '';
+        if (ex.type === 'listen_complete') {
+          inner = `
+            <div style="display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap;">
+              <button class="speak-btn" onclick="speakEn('${ex.speak.replace(/'/g,"\\'")}')">🔊</button>
+              <input id="lc-${i}" type="text" class="name-input" style="max-width:220px;padding:8px 12px;font-size:16px;margin:0;" placeholder="اكتب الكلمة بالإنجليزية" value="${ans ? ans.val : ''}">
+              <button class="btn btn-sm btn-primary" onclick="checkListenComplete('${u.id}', ${i})">تحقق ✓</button>
+            </div>
+            <div style="font-size:12.5px;color:#64748b;font-weight:700;">💡 تلميح: ${ex.hint}</div>
+          `;
+        } else {
+          const listenBtn = ex.speak ? `<button class="speak-btn" style="margin-left:8px;" onclick="speakEn('${ex.speak.replace(/'/g,"\\'")}')">🔊</button>` : '';
+          inner = `
+            <div style="margin:6px 0;">${listenBtn}</div>
+            <div class="opt-grid">
+              ${ex.options.map(opt => {
+                let cls = 'opt-btn';
+                if (ans) {
+                  if (opt === ex.answer) cls += ' correct';
+                  else if (opt === ans.val) cls += ' wrong';
+                }
+                return `<button class="${cls}" onclick="answerEx('${u.id}', ${i}, '${opt.replace(/'/g,"\\'")}')">${opt}</button>`;
+              }).join('')}
+            </div>
+          `;
+        }
+        const fb = ans ? `<div class="feedback ${ans.ok ? 'ok' : 'err'}">${ans.ok ? '🌟 Excellent! أحسنت! ' : '💡 حاول مرة أخرى: '}${ex.explain}</div>` : '';
+        return `
+          <div class="q-box">
+            <div style="font-weight:800;font-size:15.5px;">${i+1}. ${ex.prompt}</div>
+            ${inner}
+            ${fb}
+          </div>
+        `;
+      }).join('')}
+      <button class="btn btn-outline btn-sm" onclick="exAnswers={};render();">🔄 إعادة حل التدريبات</button>
+    </div>
+  `;
+}
+
+function answerEx(unitId, idx, val) {
+  const u = REVIEW_DATA.units.find(x => x.id === unitId);
+  const ex = u.exercises[idx];
+  const ok = val === ex.answer; exAnswers[idx] = { val, ok }; if (ok) playCorrectSfx(); else playWrongSfx();
+  render();
+}
+
+function checkListenComplete(unitId, idx) {
+  const u = REVIEW_DATA.units.find(x => x.id === unitId);
+  const ex = u.exercises[idx];
+  const val = document.getElementById('lc-' + idx).value.trim();
+  const ok = val.toLowerCase() === ex.answer.toLowerCase(); exAnswers[idx] = { val, ok }; if (ok) playCorrectSfx(); else playWrongSfx();
+  render();
+}
+
+// Step 5: Interactive Games
+let gameState = {};
+function initGameState() {
+  gameState = { selEn: null, matched: [], memCards: null, flipped: [], memMatched: [], dragIdx: 0, dragScore: 0, dragDone: false, scrIdx: 0, scrScore: 0, scrDone: false };
+}
+
+function renderGame(u) {
+  const g = u.game;
+  if (g.type === 'match') {
+    if (!gameState.arShuffled) {
+      gameState.arShuffled = [...g.pairs].sort(() => Math.random() - 0.5);
+    }
+    const allDone = gameState.matched.length === g.pairs.length;
+    return `
+      <div class="card">
+        <h3 style="margin:0 0 6px;color:${u.theme.dark};">🎮 ${g.title}</h3>
+        <p style="font-weight:700;color:#475569;">${g.instruction}</p>
+        ${allDone ? `<div class="feedback ok" style="text-align:center;font-size:18px;">🎉 Amazing! مذهل يا ${state.studentName}! أكملت اللعبة بنجاح!</div>` : ''}
+        <div class="match-cols">
+          <div>
+            ${g.pairs.map(p => `
+              <div class="match-item en ${gameState.matched.includes(p.en) ? 'done' : (gameState.selEn === p.en ? 'sel' : '')}"
+                   onclick="selectMatchEn('${p.en}')">${p.en} 🔊</div>
+            `).join('')}
+          </div>
+          <div>
+            ${gameState.arShuffled.map(p => `
+              <div class="match-item ${gameState.matched.includes(p.en) ? 'done' : ''}"
+                   onclick="selectMatchAr('${p.en}')">${p.ar}</div>
+            `).join('')}
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="initGameState();render();">🔄 إعادة اللعبة</button>
+      </div>
+    `;
+  }
+  if (g.type === 'memory') {
+    if (!gameState.memCards) {
+      const deck = [];
+      g.pairs.forEach(p => {
+        deck.push({ key: p.en, text: p.en, isEn: true });
+        deck.push({ key: p.en, text: p.ar, isEn: false });
+      });
+      gameState.memCards = deck.sort(() => Math.random() - 0.5);
+    }
+    const allDone = gameState.memMatched.length === g.pairs.length;
+    return `
+      <div class="card">
+        <h3 style="margin:0 0 6px;color:${u.theme.dark};">🧠 ${g.title}</h3>
+        <p style="font-weight:700;color:#475569;">${g.instruction}</p>
+        ${allDone ? `<div class="feedback ok" style="text-align:center;font-size:18px;">🎉 Great Job! عمل رائع يا ${state.studentName}!</div>` : ''}
+        <div class="mem-grid">
+          ${gameState.memCards.map((c, idx) => {
+            const isOpen = gameState.flipped.includes(idx);
+            const isMatched = gameState.memMatched.includes(c.key);
+            return `<button class="mem-card ${isMatched ? 'matched' : (isOpen ? 'open' : '')}" onclick="flipMem(${idx})">
+              ${(isOpen || isMatched) ? `<span class="${c.isEn ? 'en' : ''}">${c.text}</span>` : '❓'}
+            </button>`;
+          }).join('')}
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="initGameState();render();">🔄 إعادة اللعبة</button>
+      </div>
+    `;
+  }
+  if (g.type === 'drag_sort') {
+    const item = g.items[gameState.dragIdx];
+    return `
+      <div class="card">
+        <h3 style="margin:0 0 6px;color:${u.theme.dark};">🎯 ${g.title}</h3>
+        <p style="font-weight:700;color:#475569;">${g.instruction}</p>
+        ${gameState.dragDone
+          ? `<div class="feedback ok" style="text-align:center;font-size:18px;">🎉 You Did It! حصلت على ${gameState.dragScore} / ${g.items.length}!</div>`
+          : `
+            <div class="q-box" style="text-align:center;">
+              <div style="font-size:13px;color:#64748b;font-weight:700;">السؤال ${gameState.dragIdx + 1} من ${g.items.length}</div>
+              <div class="en" style="font-size:20px;font-weight:700;margin:12px 0;">${item.text}</div>
+              <button class="speak-btn" onclick="speakEn('${item.text.replace(/'/g,"\\'")}')">🔊</button>
+              <div class="opt-grid" style="margin-top:14px;">
+                ${g.categories.map(cat => `<button class="opt-btn" onclick="pickDragCat('${u.id}', '${cat}')">${cat}</button>`).join('')}
+              </div>
+            </div>
+          `
+        }
+        <button class="btn btn-outline btn-sm" onclick="initGameState();render();">🔄 إعادة اللعبة</button>
+      </div>
+    `;
+  }
+  if (g.type === 'unscramble_game') {
+    const r = g.rounds[gameState.scrIdx];
+    return `
+      <div class="card">
+        <h3 style="margin:0 0 6px;color:${u.theme.dark};">🔤 ${g.title}</h3>
+        <p style="font-weight:700;color:#475569;">${g.instruction}</p>
+        ${gameState.scrDone
+          ? `<div class="feedback ok" style="text-align:center;font-size:18px;">🎉 Excellent! حصلت على ${gameState.scrScore} / ${g.rounds.length}!</div>`
+          : `
+            <div class="q-box" style="text-align:center;">
+              <div style="font-size:14px;font-weight:700;color:#64748b;">المعنى: ${r.hint}</div>
+              <div class="en" style="font-size:28px;font-weight:800;letter-spacing:4px;color:#7e22ce;margin:10px 0;">${r.scrambled}</div>
+              <div class="opt-grid">
+                ${r.options.map(o => `<button class="opt-btn en" onclick="pickScramble('${u.id}', '${o}')">${o}</button>`).join('')}
+              </div>
+            </div>
+          `
+        }
+        <button class="btn btn-outline btn-sm" onclick="initGameState();render();">🔄 إعادة اللعبة</button>
+      </div>
+    `;
+  }
+  return '';
+}
+
+function selectMatchEn(en) {
+  gameState.selEn = en;
+  speakEn(en);
+  render();
+}
+function selectMatchAr(enKey) {
+  if (!gameState.selEn) return;
+  if (gameState.selEn === enKey) { playCorrectSfx();
+    gameState.matched.push(enKey);
+    gameState.selEn = null;
+    const u = REVIEW_DATA.units.find(x => x.id === currentUnitId);
+    if (gameState.matched.length === u.game.pairs.length) launchConfetti();
+  } else {
+    playWrongSfx(); alert('حاول مرة أخرى! 💪');
+    gameState.selEn = null;
+  }
+  render();
+}
+function flipMem(idx) {
+  if (gameState.flipped.length >= 2 || gameState.flipped.includes(idx)) return;
+  const c = gameState.memCards[idx];
+  if (gameState.memMatched.includes(c.key)) return;
+  if (c.isEn) speakEn(c.text);
+  gameState.flipped.push(idx);
+  render();
+  if (gameState.flipped.length === 2) {
+    const [a, b] = gameState.flipped;
+    if (gameState.memCards[a].key === gameState.memCards[b].key) {
+      gameState.memMatched.push(gameState.memCards[a].key);
+      gameState.flipped = [];
+      const u = REVIEW_DATA.units.find(x => x.id === currentUnitId);
+      if (gameState.memMatched.length === u.game.pairs.length) launchConfetti();
+      render();
+    } else {
+      setTimeout(() => { gameState.flipped = []; render(); }, 700);
+    }
+  }
+}
+function pickDragCat(unitId, cat) {
+  const u = REVIEW_DATA.units.find(x => x.id === unitId);
+  const item = u.game.items[gameState.dragIdx];
+  if (item.cat === cat) gameState.dragScore++;
+  gameState.dragIdx++;
+  if (gameState.dragIdx >= u.game.items.length) { gameState.dragDone = true; launchConfetti(); }
+  render();
+}
+function pickScramble(unitId, opt) {
+  const u = REVIEW_DATA.units.find(x => x.id === unitId);
+  const r = u.game.rounds[gameState.scrIdx];
+  if (r.answer === opt) { gameState.scrScore++; speakEn(opt); }
+  gameState.scrIdx++;
+  if (gameState.scrIdx >= u.game.rounds.length) { gameState.scrDone = true; launchConfetti(); }
+  render();
+}
+
+// Step 6: Unit Quiz & Star Celebration
+function renderQuizList(questions, answersObj, submitted, prefix) {
+  return questions.map((q, i) => {
+    const userVal = answersObj[i];
+    let body = '';
+    if (q.qType === 'unscramble') {
+      const chosen = userVal || [];
+      const built = chosen.map(idx => q.words[idx]).join(' ');
+      body = `
+        <div class="word-answer">${chosen.length ? chosen.map((wIdx, pos) => `<span class="chip" onclick="${submitted ? '' : `removeWord('${prefix}', ${i}, ${pos})`}">${q.words[wIdx]} ✕</span>`).join('') : '<span style="color:#94a3b8;font-size:13px;">اضغط على الكلمات بالأسفل لترتيب الجملة...</span>'}</div>
+        <div class="word-bank">${q.words.map((w, wIdx) => `<span class="chip ${chosen.includes(wIdx) ? 'used' : ''}" onclick="${submitted ? '' : `addWord('${prefix}', ${i}, ${wIdx})`}">${w}</span>`).join('')}</div>
+        ${!submitted && chosen.length ? `<button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="clearUnscrambleWord('${prefix}', ${i})">🧹 مسح الترتيب</button>` : ''}
+      `;
+      if (submitted) {
+        const ok = built.trim() === q.answer.trim();
+        body += `<div class="feedback ${ok ? 'ok' : 'err'}">${ok ? '✅ إجابة صحيحة! ' : '❌ الإجابة الصحيحة: ' + q.answer + ' — '}${q.explain}</div>`;
+      }
+    } else {
+      const listenBtn = q.qType === 'listen' ? `<div style="margin:8px 0;"><button class="speak-btn" onclick="speakEn('${q.speak.replace(/'/g,"\\'")}')">🔊</button> <span style="font-size:13px;font-weight:700;color:#0369a1;">اضغط للاستماع</span></div>` : '';
+      body = `
+        ${listenBtn}
+        <div class="opt-grid">
+          ${q.options.map(opt => {
+            let cls = 'opt-btn';
+            if (!submitted && userVal === opt) cls += ' selected';
+            if (submitted) {
+              if (opt === q.answer) cls += ' correct';
+              else if (userVal === opt) cls += ' wrong';
+            }
+            return `<button class="${cls}" ${submitted ? 'disabled' : ''} onclick="selectQuizOpt('${prefix}', ${i}, '${opt.replace(/'/g,"\\'")}')">${opt}</button>`;
+          }).join('')}
+        </div>
+      `;
+      if (submitted) {
+        const ok = userVal === q.answer;
+        body += `<div class="feedback ${ok ? 'ok' : 'err'}">${ok ? '✅ أحسنت! ' : '❌ الصحيح: ' + q.answer + ' — '}${q.explain}</div>`;
+      }
+    }
+    return `
+      <div class="q-box">
+        <div style="font-weight:800;font-size:15.5px;">${i+1}. ${q.q}</div>
+        ${body}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderUnitQuiz(u) {
+  let resultBanner = '';
+  if (quizSubmitted) {
+    const { correct, total, pct } = gradeQuiz(u.quiz, quizAnswers);
+    const passed = pct >= 80;
+    resultBanner = passed ? `
+      <div class="card" style="background:linear-gradient(135deg,#fef9c3,#dcfce7);border:3px solid #facc15;text-align:center;">
+        <div style="font-size:64px;" class="star-on">⭐</div>
+        <h2 style="margin:6px 0;color:#15803d;">Excellent! أحسنت يا ${state.studentName}!</h2>
+        <div style="font-size:20px;font-weight:900;color:#b45309;">درجتك: ${correct} / ${total} (${pct}%)</div>
+        <p style="font-weight:800;color:#166534;">لقد حصلت على النجمة رقم ${u.starNum} (${u.badge}) وتم تحديث لوحة الإنجاز تلقائيًا! 🎉</p>
+        <button class="btn btn-success" onclick="goView('dashboard')">🏠 عرض لوحة الإنجاز</button>
+      </div>
+    ` : `
+      <div class="card" style="background:#fff1f2;border:3px solid #fda4af;text-align:center;">
+        <div style="font-size:48px;">💪</div>
+        <h2 style="margin:6px 0;color:#be123c;">Keep Going! واصل التقدم يا ${state.studentName}!</h2>
+        <div style="font-size:19px;font-weight:900;">درجتك: ${correct} / ${total} (${pct}%) — المطلوب 80% للحصول على النجمة.</div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="retryUnitQuiz()">🔄 إعادة الاختبار</button>
+      </div>
+    `;
+  }
+
+  return `
+    ${resultBanner}
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h3 style="margin:0;color:${u.theme.dark};">📝 اختبار الوحدة (${u.badge}) — الطالب/ة: ${state.studentName}</h3>
+        <button class="speak-ar-btn" onclick="speakAr('أجب عن جميع الأسئلة ثم اضغط على زر تصحيح الاختبار للحصول على النجمة الذهبية.')">🔊 تعليمات صوتية</button>
+      </div>
+      ${renderQuizList(u.quiz, quizAnswers, quizSubmitted, 'unit')}
+      ${!quizSubmitted
+        ? `<div style="display:flex;gap:10px;flex-wrap:wrap;">
+             <button class="btn btn-success" style="flex:1;font-size:17px;" onclick="submitUnitQuiz('${u.id}')">✅ تصحيح الاختبار ومعرفة النتيجة</button>
+             <button class="btn btn-outline" onclick="clearQuizAnswers('unit')">🧹 مسح الإجابات</button>
+           </div>`
+        : `<button class="btn btn-outline" onclick="retryUnitQuiz()">🔄 مسح وإعادة الاختبار</button>`
+      }
+    </div>
+  `;
+}
+
+// Final Exam State
+let finalAnswers = {};
+let finalSubmitted = false;
+
+function selectQuizOpt(prefix, idx, val) {
+  if (prefix === 'unit') quizAnswers[idx] = val;
+  else finalAnswers[idx] = val;
+  render();
+}
+function addWord(prefix, idx, wIdx) {
+  const obj = prefix === 'unit' ? quizAnswers : finalAnswers;
+  if (!obj[idx]) obj[idx] = [];
+  if (!obj[idx].includes(wIdx)) obj[idx].push(wIdx);
+  render();
+}
+function removeWord(prefix, idx, pos) {
+  const obj = prefix === 'unit' ? quizAnswers : finalAnswers;
+  if (obj[idx]) obj[idx].splice(pos, 1);
+  render();
+}
+
+function gradeQuiz(questions, answersObj) {
+  let correct = 0;
+  questions.forEach((q, i) => {
+    if (q.qType === 'unscramble') {
+      const built = (answersObj[i] || []).map(idx => q.words[idx]).join(' ').trim();
+      if (built === q.answer.trim()) correct++;
+    } else {
+      if (answersObj[i] === q.answer) correct++;
+    }
+  });
+  const pct = Math.round((correct / questions.length) * 100);
+  return { correct, total: questions.length, pct };
+}
+
+function submitUnitQuiz(unitId) {
+  const u = REVIEW_DATA.units.find(x => x.id === unitId);
+  const { pct } = gradeQuiz(u.quiz, quizAnswers);
+  quizSubmitted = true;
+  state.unitScores[unitId] = Math.max(state.unitScores[unitId] || 0, pct);
+  if (pct >= 80) {
+    state.stars[unitId] = true;
+    playStarSfx();
+    launchConfetti();
+    speakEn('Excellent! Great job! You earned a gold star!');
+  }
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function retryUnitQuiz() {
+  quizAnswers = {};
+  quizSubmitted = false;
+  render();
+}
+
+function renderFinalExam() {
+  let banner = '';
+  if (finalSubmitted) {
+    const { correct, total, pct } = gradeQuiz(REVIEW_DATA.finalExam, finalAnswers);
+    const passed = pct >= 80;
+    const allStars = earnedStarsCount() === 5;
+    banner = passed ? `
+      <div class="card" style="background:linear-gradient(135deg,#fef9c3,#dcfce7);border:3px solid #eab308;text-align:center;">
+        <div style="font-size:60px;">🏆🎉</div>
+        <h2 style="margin:6px 0;color:#15803d;">You Did It! مبارك النجاح يا ${state.studentName}!</h2>
+        <div style="font-size:22px;font-weight:900;color:#b45309;">الدرجة النهائية: ${correct} / ${total} (${pct}%)</div>
+        ${allStars
+          ? `<p style="font-weight:800;color:#166534;">أتممت النجوم الخمس والاختبار النهائي! شهادتك جاهزة الآن 🎓</p>
+             <button class="btn btn-warning" onclick="goView('certificate')">🏆 افتح شهادة الإنجاز</button>`
+          : `<p style="font-weight:800;color:#b45309;">نجحت في الاختبار النهائي! أكمل النجوم المتبقية (${5 - earnedStarsCount()}) في الوحدات لإصدار الشهادة.</p>
+             <button class="btn btn-primary" onclick="goView('dashboard')">🏠 العودة للوحة الإنجاز</button>`
+        }
+      </div>
+    ` : `
+      <div class="card" style="background:#fff1f2;border:3px solid #fda4af;text-align:center;">
+        <h2 style="margin:6px 0;color:#be123c;">درجتك: ${correct} / ${total} (${pct}%)</h2>
+        <p style="font-weight:700;">المطلوب 80% فأكثر لاجتياز الاختبار النهائي. راجع الإجابات وحاول مجددًا!</p>
+        <button class="btn btn-primary" onclick="finalAnswers={};finalSubmitted=false;render();">🔄 إعادة الاختبار النهائي</button>
+      </div>
+    `;
+  }
+
+  return `
+    ${banner}
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h2 style="margin:0;color:#1d4ed8;">📝 الاختبار النهائي الشامل (Welcome + Units 1–4)</h2>
+        <button class="speak-ar-btn" onclick="speakAr('هذا هو الاختبار النهائي الشامل. أجب بتركيز عن جميع الأسئلة العشرين.')">🔊 تعليمات صوتية</button>
+      </div>
+      <p style="font-weight:700;color:#475569;">الطالب / الطالبة: <b>${state.studentName}</b> | نسبة النجاح المطلوبة: 80%</p>
+      ${renderQuizList(REVIEW_DATA.finalExam, finalAnswers, finalSubmitted, 'final')}
+      ${!finalSubmitted
+        ? `<div style="display:flex;gap:10px;flex-wrap:wrap;">
+             <button class="btn btn-success" style="flex:1;font-size:18px;" onclick="submitFinalExam()">✅ تصحيح الاختبار النهائي</button>
+             <button class="btn btn-outline" onclick="clearQuizAnswers('final')">🧹 مسح الإجابات</button>
+           </div>`
+        : `<button class="btn btn-outline" onclick="clearQuizAnswers('final')">🔄 مسح وإعادة الاختبار النهائي</button>`
+      }
+    </div>
+  `;
+}
+
+function submitFinalExam() {
+  const { pct } = gradeQuiz(REVIEW_DATA.finalExam, finalAnswers);
+  finalSubmitted = true;
+  state.finalScore = Math.max(state.finalScore || 0, pct);
+  if (pct >= 80) {
+    state.finalPassed = true;
+    playStarSfx();
+    launchConfetti();
+    speakEn('Congratulations! You are a star!');
+  }
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Certificate
+function renderCertificate() {
+  const starsCount = earnedStarsCount();
+  const eligible = starsCount === 5 && state.finalPassed;
+  if (!eligible) {
+    return `
+      <div class="card" style="text-align:center;padding:30px;">
+        <div style="font-size:60px;">🔒🏆</div>
+        <h2 style="color:#b45309;">شهادة الإنجاز لم تُفتح بعد</h2>
+        <p style="font-weight:700;font-size:16px;color:#334155;">لإصدار شهادة الإنجاز باسم <b>${state.studentName}</b> تلقائيًا، يجب استيفاء الشرطين التاليين:</p>
+        <div style="max-width:420px;margin:16px auto;text-align:right;font-weight:800;line-height:2;">
+          <div>${starsCount === 5 ? '✅' : '⬜'} جمع النجوم الخمس من الوحدات (الحالي: ${starsCount} / 5 ⭐)</div>
+          <div>${state.finalPassed ? '✅' : '⬜'} اجتياز الاختبار النهائي الشامل بنسبة 80% فأكثر ${state.finalScore !== null ? '(أعلى درجة: ' + state.finalScore + '%)' : ''}</div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+          <button class="btn btn-primary" onclick="goView('dashboard')">🏠 استكمال النجوم</button>
+          <button class="btn btn-success" onclick="goView('final_exam')">📝 الذهاب للاختبار النهائي</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const today = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+  return `
+    <div id="cert-section">
+      <div class="cert-frame watermark-box">
+        <div class="cert-inner">
+          <div style="font-size:13px;font-weight:800;color:#065f46;margin-bottom:8px;">
+            المملكة العربية السعودية • وزارة التعليم • الإدارة العامة للتعليم بمنطقة جازان • مدرسة المعالي للطفولة المبكرة بالدغارير
+          </div>
+          <div style="font-size:44px;">🎓📚🏆📚🎓</div>
+          <h1 class="en" style="margin:6px 0 2px;font-size:30px;color:#b45309;letter-spacing:1.5px;">CERTIFICATE OF ACHIEVEMENT</h1>
+          <h2 style="margin:0 0 12px;font-size:24px;color:#92400e;">شهادة إنجاز وتفوق</h2>
+          <div style="font-size:28px;letter-spacing:6px;margin-bottom:10px;">⭐⭐⭐⭐⭐</div>
+          <p style="font-size:17px;font-weight:700;margin:6px 0;">تُمنح هذه الشهادة للطالب / الطالبة:</p>
+          <div class="cert-student-name">${state.studentName}</div>
+          <p style="font-size:16.5px;font-weight:700;line-height:1.9;max-width:650px;margin:10px auto;">
+            وذلك لإتمامه / إتمامها مراجعة مادة اللغة الإنجليزية:<br>
+            <span class="en" style="color:#1d4ed8;font-size:19px;">TOP GOAL 1 – Welcome + Units 1–4</span><br>
+            واجتياز جميع المراحل والاختبارات بنجاح، والحصول على النجوم الخمس.
+          </p>
+          <div class="en" style="font-size:22px;font-weight:800;color:#16a34a;margin:10px 0;">Congratulations! You are a Star!</div>
+          <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:14px 0;font-weight:800;font-size:16px;">
+            <span style="background:#fef3c7;padding:6px 16px;border-radius:999px;border:2px solid #f59e0b;">الدرجة النهائية: ${state.finalScore}%</span>
+            <span style="background:#dcfce7;padding:6px 16px;border-radius:999px;border:2px solid #16a34a;">عدد النجوم: 5 / 5 ⭐</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:24px;padding-top:14px;border-top:2px solid #fde68a;font-weight:800;font-size:14.5px;text-align:center;">
+            <div>إعداد المعلمة:<br>فاطمة أحمد علي دغريري</div>
+            <div>وكيلة الشؤون التعليمية:<br>عائشة دغاس</div>
+            <div>التاريخ:<br>${today}</div>
+            <div>مديرة المدرسة:<br>فاطمة مدخلي</div>
+          </div>
+          <div class="cert-qr">
+            <img src="${getQrImageUrl(90)}" alt="QR Code" onerror="this.style.display='none'">
+            <span>امسح للتحقق</span>
+          </div>
+        </div>
+      </div>
+      <div class="no-print" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+        <button class="btn btn-primary" onclick="printCertificate()">🖨️ Print Certificate / طباعة الشهادة</button>
+        <button class="btn btn-success" onclick="printCertificate()">📄 Save as PDF / حفظ كملف PDF</button>
+        <button class="btn btn-warning" onclick="sendResultWhatsApp()">📲 إرسال النتيجة للمعلمة (واتساب)</button>
+      </div>
+    </div>
+  `;
+}
+
+function printCertificate() {
+  document.body.classList.add('printing-cert');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-cert'), 500);
+}
+
+
+// Student Impact Report & Satisfaction Survey (تقرير قياس الأثر واستبيان الرضا)
+function renderImpactReport() {
+  const s = state.survey || { q1: 0, q2: 0, q3: 0, note: '' };
+  const starsCount = earnedStarsCount();
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+  const timeStr = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+
+  const renderStarRow = (key, label) => `
+    <div class="q-box" style="text-align:center;margin-bottom:10px;">
+      <div style="font-weight:800;font-size:15px;color:#1e293b;">${label}</div>
+      <div class="survey-stars">
+        ${[1,2,3,4,5].map(n => `
+          <button class="survey-star-btn" onclick="setSurveyRating('${key}', ${n})" title="${n} من 5">
+            ${n <= (s[key] || 0) ? '⭐' : '☆'}
+          </button>
+        `).join('')}
+      </div>
+      <div style="font-size:12.5px;font-weight:700;color:#64748b;">${s[key] ? 'التقييم المختار: ' + s[key] + ' من 5' : 'اضغطي على النجوم للتقييم'}</div>
+    </div>
+  `;
+
+  return `
+    <div class="card watermark-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;color:#065f46;">📊 تقرير قياس الأثر ودرجات الطالبة</h2>
+          <p style="margin:4px 0 0;font-weight:700;color:#475569;">وثيقة متابعة وتفعيل المراجعة التفاعلية لطالبات الصف الرابع الابتدائي</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ طباعة التقرير (A4)</button>
+          <button class="btn btn-success btn-sm" onclick="sendResultWhatsApp()">📲 إرسال للمعلمة (واتساب)</button>
+        </div>
+      </div>
+
+      <div class="doc-grid">
+        <div class="doc-field"><b>👤 اسم الطالبة:</b> ${state.studentName}</div>
+        <div class="doc-field"><b>🎓 الصف:</b> الرابع الابتدائي (طالبات)</div>
+        <div class="doc-field"><b>📅 التاريخ والوقت:</b> ${dateStr} — ${timeStr}</div>
+        <div class="doc-field"><b>⭐ إجمالي النجوم:</b> ${starsCount} / 5 نجوم ذهبية</div>
+      </div>
+
+      <div style="overflow-x:auto;margin:14px 0;">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th>المرحلة / الوحدة</th>
+              <th>الدرجة المحققة</th>
+              <th>حالة الاجتياز (80%+)</th>
+              <th>النجمة</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${REVIEW_DATA.units.map(u => {
+              const sc = state.unitScores[u.id];
+              const ok = state.stars[u.id];
+              return `<tr>
+                <td style="font-weight:800;">${u.icon} <span class="en">${u.titleEn}</span></td>
+                <td>${sc !== undefined ? sc + '%' : 'لم يُختبر بعد'}</td>
+                <td style="color:${ok ? '#15803d' : '#b45309'};font-weight:800;">${ok ? '✅ مجتازة' : '⏳ قيد الاستكمال'}</td>
+                <td>${ok ? '⭐' : '⬜'}</td>
+              </tr>`;
+            }).join('')}
+            <tr style="background:#eff6ff;">
+              <td style="font-weight:900;color:#1d4ed8;">📝 الاختبار النهائي الشامل (20 سؤالًا)</td>
+              <td style="font-weight:900;">${state.finalScore !== null ? state.finalScore + '%' : 'لم يُختبر بعد'}</td>
+              <td style="font-weight:900;color:${state.finalPassed ? '#15803d' : '#b45309'};">${state.finalPassed ? '✅ ناجحة ومؤهلة للشهادة' : '⏳ قيد الاستكمال'}</td>
+              <td>${state.finalPassed ? '🏆' : '⬜'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="background:#fffbeb;border:2px solid #fde68a;border-radius:16px;padding:16px;margin-top:16px;">
+        <h3 style="margin:0 0 10px;color:#b45309;">💬 استبيان قياس رضا الطالبة وولي الأمر</h3>
+        ${renderStarRow('q1', '1. هل ساعدتكِ هذه المراجعة التفاعلية في فهم مفردات وقواعد اللغة الإنجليزية؟')}
+        ${renderStarRow('q2', '2. هل كانت الألعاب التعليمية والنطق الصوتي ممتعة ومشجعة لكِ؟')}
+        ${renderStarRow('q3', '3. تقييم ولي الأمر لفائدة المراجعة التفاعلية في التعلم الذاتي بالمنزل:')}
+        <div class="q-box" style="margin-bottom:0;">
+          <label style="display:block;font-weight:800;margin-bottom:6px;">ملاحظة أو كلمة شكر (اختياري):</label>
+          <input type="text" class="name-input" style="max-width:100%;font-size:15px;padding:10px;margin:0;text-align:right;" placeholder="اكتبي رأيكِ أو ملاحظة ولي الأمر هنا..." value="${(s.note || '').replace(/"/g, '&quot;')}" oninput="saveSurveyNote(this.value)">
+        </div>
+      </div>
+
+      <div class="sig-grid">
+        <div>إعداد المعلمة:<br>فاطمة أحمد علي دغريري</div>
+        <div>وكيلة الشؤون التعليمية:<br>عائشة دغاس</div>
+        <div>مديرة المدرسة:<br>فاطمة مدخلي</div>
+      </div>
+    </div>
+  `;
+}
+
+// Official Evidence & Documentation Card (بطاقة التوثيق والشواهد الرسمية A4)
+function renderEvidenceCard() {
+  const today = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+  return `
+    <div class="card watermark-box" style="border:3px solid #047857;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;color:#065f46;">📄 بطاقة توثيق وشاهد عمل رسمي</h2>
+          <p style="margin:4px 0 0;font-weight:700;color:#475569;">نموذج توثيق مبادرة / منتج تعليمي رقمي تفاعلي — جاهز للطباعة (A4)</p>
+        </div>
+        <button class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ طباعة بطاقة الشاهد (A4)</button>
+      </div>
+
+      <div class="doc-grid">
+        <div class="doc-field"><b>🏫 المدرسة:</b> مدرسة المعالي للطفولة المبكرة بالدغارير</div>
+        <div class="doc-field"><b>🏛️ الإدارة التعليمية:</b> الإدارة العامة للتعليم بمنطقة جازان</div>
+        <div class="doc-field"><b>👩‍🏫 منفّذة العمل:</b> المعلمة فاطمة أحمد علي دغريري</div>
+        <div class="doc-field"><b>📘 المادة والمنهج:</b> اللغة الإنجليزية — <span class="en">Top Goal 1 (Welcome + Units 1–4)</span></div>
+        <div class="doc-field"><b>👩‍🎓 الفئة المستهدفة:</b> طالبات الصف الرابع الابتدائي</div>
+        <div class="doc-field"><b>📅 تاريخ التوثيق:</b> ${today}</div>
+      </div>
+
+      <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:14px;padding:14px 16px;margin:14px 0;">
+        <h3 style="margin:0 0 8px;color:#15803d;">🎯 أهداف المنتج التعليمي التفاعلي:</h3>
+        <ul style="margin:0;padding-right:20px;line-height:1.9;font-weight:700;font-size:14px;">
+          <li>تعزيز <b>التعلم الذاتي</b> ومراجعة المكتسبات لطالبات الصف الرابع الابتدائي في المدرسة والمنزل.</li>
+          <li>توظيف التقنية والذكاء الاصطناعي في تصميم مراجعة تفاعلية شاملة تعمل على الجوال والكمبيوتر والسبورة الذكية بدون تسجيل دخول.</li>
+          <li>تنمية مهارات الاستماع والنطق الإنجليزي الصحيح عبر خاصية النطق الصوتي (العادي والبطيء) وأنشطة الاستماع والإملاء التفاعلي.</li>
+          <li>رفع الدافعية والتحصيل الدراسي من خلال التلعيب (Gamification)، ونظام النجوم الذهبية الخمس، وشهادة الإنجاز التلقائية باسم الطالبة.</li>
+        </ul>
+      </div>
+
+      <div style="background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:14px 16px;margin:14px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div style="flex:1;min-width:220px;">
+          <h3 style="margin:0 0 6px;color:#1d4ed8;">🔗 مكونات المراجعة التفاعلية وإثبات التفعيل:</h3>
+          <div style="font-size:13.5px;font-weight:700;line-height:1.9;color:#1e293b;">
+            • 5 مراحل تعليمية شاملة (Welcome + Units 1–4) بمفردات وقواعد ونصوص قراءة الكتاب.<br>
+            • بطاقات مراجعة سريعة (Flashcards) + إملاء تفاعلي + 5 ألعاب تعليمية + جدول صوتي للأفعال غير المنتظمة.<br>
+            • 5 اختبارات وحدات (50 سؤالًا) + اختبار نهائي شامل (20 سؤالًا) + نموذج إجابة + ورقة ملخص ليلة الاختبار.<br>
+            • شهادة إنجاز وتفوق تلقائية + تقرير قياس الأثر واستبيان رضا الطالبة وولي الأمر.
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#475569;word-break:break-all;">
+            <b>الرابط المباشر:</b> <span class="en">${getDisplayUrl()}</span>
+          </div>
+        </div>
+        <div class="qr-box">
+          <img src="${getQrImageUrl(120)}" alt="QR Code" onerror="this.style.display='none'">
+          <div style="font-size:11.5px;font-weight:800;color:#1e293b;margin-top:6px;">امسح الباركود لتجربة المراجعة</div>
+        </div>
+      </div>
+
+      <div class="sig-grid">
+        <div>إعداد وتنفيذ المعلمة:<br>فاطمة أحمد علي دغريري</div>
+        <div>وكيلة الشؤون التعليمية:<br>عائشة دغاس</div>
+        <div>مديرة المدرسة:<br>فاطمة مدخلي</div>
+      </div>
+    </div>
+  `;
+}
+
+// Answer Key Page
+function renderAnswerKey() {
+  return `
+    <div class="card watermark-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;color:#065f46;">🔑 نموذج الإجابة للمعلمة (Answer Key)</h2>
+        <button class="btn btn-outline btn-sm no-print" onclick="window.print()">🖨️ طباعة نموذج الإجابة</button>
+      </div>
+      <p style="font-weight:700;color:#475569;">يحتوي هذا القسم على جميع الحلول الصحيحة للتدريبات واختبارات الوحدات والاختبار النهائي.</p>
+      ${REVIEW_DATA.units.map(u => `
+        <div style="margin-top:18px;padding:14px;border-radius:14px;background:${u.theme.bg};border:2px solid ${u.theme.border};">
+          <h3 class="en" style="margin:0 0 8px;color:${u.theme.dark};">${u.titleEn} — ${u.titleAr}</h3>
+          <strong>نص القراءة والفهم:</strong>
+          <ol style="margin:6px 0 12px;line-height:1.8;font-weight:700;">
+            ${u.reading.questions.map(q => `<li>${q.q} ← <span style="color:#15803d;">${q.answer}</span></li>`).join('')}
+          </ol>
+          <strong>التدريبات التفاعلية:</strong>
+          <ol style="margin:6px 0 12px;line-height:1.8;font-weight:700;">
+            ${u.exercises.map(e => `<li>${e.prompt} ← <span style="color:#15803d;">${e.answer}</span></li>`).join('')}
+          </ol>
+          <strong>اختبار الوحدة:</strong>
+          <ol style="margin:6px 0 0;line-height:1.8;font-weight:700;">
+            ${u.quiz.map(q => `<li>${q.q} ← <span style="color:#15803d;">${q.answer}</span></li>`).join('')}
+          </ol>
+        </div>
+      `).join('')}
+      <div style="margin-top:18px;padding:14px;border-radius:14px;background:#eff6ff;border:2px solid #93c5fd;">
+        <h3 style="margin:0 0 8px;color:#1d4ed8;">الاختبار النهائي الشامل (Final Exam)</h3>
+        <ol style="margin:6px 0 0;line-height:1.8;font-weight:700;">
+          ${REVIEW_DATA.finalExam.map(q => `<li>[${q.unit}] ${q.q} ← <span style="color:#15803d;">${q.answer}</span></li>`).join('')}
+        </ol>
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  renderHeaderAndNav();
+  const app = document.getElementById('app');
+  if (state.view === 'welcome_screen') app.innerHTML = renderWelcomeScreen();
+  else if (state.view === 'dashboard') app.innerHTML = renderDashboard();
+  else if (state.view.startsWith('unit:')) app.innerHTML = renderUnit(state.view.split(':')[1]);
+  else if (state.view === 'quick_summary') app.innerHTML = renderQuickSummary();
+  else if (state.view === 'final_exam') app.innerHTML = renderFinalExam();
+  else if (state.view === 'certificate') app.innerHTML = renderCertificate();
+  else if (state.view === 'impact_report') app.innerHTML = renderImpactReport();
+  else if (state.view === 'evidence_card') app.innerHTML = renderEvidenceCard();
+  else if (state.view === 'answer_key') app.innerHTML = renderAnswerKey();
+}
+
+loadState();
+initGameState();
+render();
+</script>
+</body>
+</html>
